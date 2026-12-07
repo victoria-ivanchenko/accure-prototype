@@ -1,0 +1,115 @@
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 768px;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px 16px 16px 0;
+}
+
+/* Left column: 656px wide in the 1440px frame; the 326px form is centred in it. */
+.login__content {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 326px;
+  max-width: 100%;
+}
+
+.login__logo {
+  display: block;
+  width: 70px;
+  height: 47px;
+  object-fit: cover;
+}
+
+.login__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 60px;
+  text-align: center;
+}
+
+.login__title {
+  margin: 0;
+  font: 600 24px/32px var(--font-headlines);
+  letter-spacing: -0.144px;
+  color: var(--foreground);
+}
+
+.login__subtitle {
+  margin: 0;
+  font: 400 16px/24px var(--font-body);
+  color: var(--slate-600);
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Right panel: 768×768, clipped to a radius-8 square by the design's mask. */
+.login__panel {
+  position: relative;
+  width: 768px;
+  height: 768px;
+}
+
+.login__panel-graphics {
+  position: absolute;
+  inset: 0;
+  mask-size: 768px 768px;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 768px 768px;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.login__panel-background {
+  position: absolute;
+  left: -209.625px;
+  top: -516.221px;
+  width: 1406.318px;
+  height: 1602.22px;
+  max-width: none;
+}
+
+.login__tablet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 652px;
+  height: 650px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.login__tablet img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 133.88%;
+  height: 134.31%;
+  max-width: none;
+}
+
+/* Below the design width the panel no longer fits beside the form. */
+@media (max-width: 1100px) {
+  .login {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .login__panel {
+    display: none;
+  }
+}

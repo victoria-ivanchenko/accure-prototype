@@ -1,0 +1,37 @@
+/* Design tokens from the ACCURE x SMA Figma file. */
+:root {
+  --font-headlines: 'Jost', system-ui, sans-serif;
+  --font-body: 'Jost', system-ui, sans-serif;
+
+  --foreground: #020617;
+  --muted-foreground: #64748b;
+  --slate-600: #475569;
+  --input: #e2e8f0;
+  --focus: #64748b;
+  --destructive: #ef4444;
+  --primary: #005088;
+  --primary-foreground: #ffffff;
+  --background: #ffffff;
+
+  --radius: 8px;
+  --radius-sm: calc(var(--radius) - 2px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
