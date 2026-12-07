@@ -13,6 +13,10 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - the site / container pill opens a navigation tree with search, Select All and per-site checkboxes
   - pin the tree to keep it docked on the left; **Display 10/10** (or **Show filters** below 1280px) opens the Parameters panel
   - parameter rows toggle channels 1, 2, 3 or All, and the panel title counts the selected channels
+- **Alerts** (`#/alerts`, Figma node `14039:40289`; open it from **Alerts** in the sidebar):
+  - one table per site; System ID, device and Status stay pinned while the other columns scroll sideways
+  - click a header to sort (descending, ascending, off); drag a header, or focus its handle and use the arrow keys, to reorder columns
+  - click a row to open the alert overview on the right: root cause, stack temperature chart, details, logs and **Create Ticket**
 
 ## Run
 

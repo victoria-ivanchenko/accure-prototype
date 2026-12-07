@@ -19,7 +19,7 @@ const groups: NavGroup[] = [
     toggle: 'chevron-down.svg',
     gap: 'loose',
     items: [
-      { label: 'Alerts', icon: 'nav-alerts.svg' },
+      { label: 'Alerts', icon: 'nav-alerts.svg', href: '#/alerts' },
       { label: 'Tickets', icon: 'nav-tickets.svg' },
       { label: 'Event Logs', icon: 'nav-event-logs.svg' },
       { label: 'Documents', icon: 'nav-documents.svg' },
