@@ -5,6 +5,9 @@ import { FilterMenu } from '../components/events/FilterMenu';
 import { EventDetails } from '../components/events/EventDetails';
 import { eventsAsset } from '../components/events/icons';
 import { alertsAsset } from '../components/alerts/icons';
+import { Pagination } from '../components/Pagination';
+import { AssistantButton } from '../components/AssistantButton';
+import { sharedAsset } from '../components/sharedIcons';
 import './EventLogsPage.css';
 
 type Sort = { key: EventColumnKey; dir: 'asc' | 'desc' } | null;
@@ -76,7 +79,7 @@ export function EventLogsPage() {
               </span>
             </button>
             <button type="button" className="event-bar__button event-bar__button--primary" onClick={() => downloadCsv(filtered)}>
-              <img src={eventsAsset('upload.svg')} alt="" width={16} height={16} />
+              <img src={sharedAsset('upload.svg')} alt="" width={16} height={16} />
               <span>Export CSV</span>
             </button>
           </div>
@@ -171,28 +174,7 @@ export function EventLogsPage() {
             </span>
           </label>
 
-          <nav className="pagination" aria-label="Pages">
-            <button type="button" className="pagination__link" onClick={() => setPage(current - 1)} disabled={current === 1}>
-              <img src={eventsAsset('chevron-left.svg')} alt="" width={16} height={16} />
-              Previous
-            </button>
-            {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={`pagination__item${n === current ? ' is-current' : ''}`}
-                onClick={() => setPage(n)}
-                aria-current={n === current ? 'page' : undefined}
-                aria-label={`Page ${n}`}
-              >
-                {n}
-              </button>
-            ))}
-            <button type="button" className="pagination__link" onClick={() => setPage(current + 1)} disabled={current === pageCount}>
-              Next
-              <img src={eventsAsset('chevron-right.svg')} alt="" width={16} height={16} />
-            </button>
-          </nav>
+          <Pagination page={current} pageCount={pageCount} onChange={setPage} />
 
           <div className="events__refresh">
             <button
@@ -219,9 +201,7 @@ export function EventLogsPage() {
           />
         </div>
       ) : (
-        <button type="button" className="events__assistant" aria-label="Open assistant">
-          <img src={eventsAsset('assistant.svg')} alt="" width={28} height={24.5} />
-        </button>
+        <AssistantButton />
       )}
     </div>
   );

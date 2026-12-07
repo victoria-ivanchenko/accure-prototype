@@ -25,6 +25,11 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - **Filter** opens the Battery / PCS / Other dropdown (PCS is on at start, as in the design); **Export CSV** downloads the filtered events
   - click a header to sort; choose 10, 25 or 50 rows per page and move between pages
   - click an event to open its details on the right, with **Create Ticket**
+- **Documents** (`#/documents`, Figma node `14051:14477`; open it from **Documents** in the sidebar):
+  - the red notice expands into the missing documents; each upload button opens **Upload document** filled in for that document
+  - **Upload a document** opens the same panel: pick or drop a file (up to 100 MB), then upload; the new document goes to the top of the table and leaves the missing list
+  - **Sort** picks a column (headers sort too), the search button filters by file name, and hovering a row shows copy link, download and the assistant button
+  - click a document to preview it: page and zoom controls on the left, editable details and **Save** on the right; a copied link (`#/documents/<id>`) opens the preview
 
 ## Run
 

@@ -1,0 +1,51 @@
+/* Previous / page numbers / Next, shared by the Event Logs and Documents screens. */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__link,
+.pagination__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  background: none;
+  font: 500 14px/20px var(--font-body);
+  color: var(--slate-700);
+  cursor: pointer;
+}
+
+.pagination__link {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.pagination__item {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+}
+
+.pagination__link:hover:not(:disabled),
+.pagination__item:hover {
+  background: var(--muted);
+}
+
+.pagination__item.is-current {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+.pagination__link:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pagination__link:focus-visible,
+.pagination__item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
