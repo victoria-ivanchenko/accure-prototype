@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { inverters, type InverterId } from '../../data/inverter';
+import type { Entity } from '../../data/analytics';
 import { powerIcon } from '../power/icons';
 import { alertsAsset } from '../alerts/icons';
 import { eventsAsset } from '../events/icons';
 
-type InverterPickerProps = {
-  selected: InverterId[];
-  onChange: (selected: InverterId[]) => void;
+type EntityPickerProps = {
+  entities: Entity[];
+  /** Singular noun for labels, e.g. "inverter". */
+  noun: string;
+  selected: string[];
+  onChange: (selected: string[]) => void;
 };
 
-/** The top bar pill: lists the inverters shown and lets the user pick them (at least one). */
-export function InverterPicker({ selected, onChange }: InverterPickerProps) {
+/** The top bar pill: lists the inverters or plants shown and lets the user pick them (at least one). */
+export function EntityPicker({ entities, noun, selected, onChange }: EntityPickerProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -34,28 +37,28 @@ export function InverterPicker({ selected, onChange }: InverterPickerProps) {
     };
   }, [open]);
 
-  const toggle = (id: InverterId) => {
+  const toggle = (id: string) => {
     if (selected.includes(id)) {
       if (selected.length > 1) onChange(selected.filter((s) => s !== id));
     } else {
-      onChange(inverters.map((i) => i.id).filter((i) => i === id || selected.includes(i)));
+      onChange(entities.map((i) => i.id).filter((i) => i === id || selected.includes(i)));
     }
   };
 
-  const label = inverters
+  const label = entities
     .filter((i) => selected.includes(i.id))
     .map((i) => i.name)
     .join(', ');
 
   return (
-    <div className="inverter-picker" ref={rootRef}>
+    <div className="entity-picker" ref={rootRef}>
       <button
         ref={buttonRef}
         type="button"
         className="list-pill"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-controls="inverter-picker-menu"
+        aria-controls="entity-picker-menu"
       >
         <img src={powerIcon('map-pin')} alt="" width={24} height={24} />
         <span>{label}</span>
@@ -63,8 +66,8 @@ export function InverterPicker({ selected, onChange }: InverterPickerProps) {
       </button>
 
       {open && (
-        <div className="inverter-picker__menu" id="inverter-picker-menu" role="group" aria-label="Inverters shown">
-          {inverters.map((inv) => {
+        <div className="entity-picker__menu" id="entity-picker-menu" role="group" aria-label={`${noun[0].toUpperCase()}${noun.slice(1)}s shown`}>
+          {entities.map((inv) => {
             const checked = selected.includes(inv.id);
             const locked = checked && selected.length === 1;
             return (
@@ -73,11 +76,11 @@ export function InverterPicker({ selected, onChange }: InverterPickerProps) {
                 type="button"
                 aria-pressed={checked}
                 aria-disabled={locked}
-                title={locked ? 'At least one inverter stays selected' : undefined}
+                title={locked ? `At least one ${noun} stays selected` : undefined}
                 className={checked ? 'is-checked' : undefined}
                 onClick={() => toggle(inv.id)}
               >
-                <span className="inverter-picker__swatch" style={{ background: inv.color }} />
+                <span className="entity-picker__swatch" style={{ background: inv.color }} />
                 <span>{inv.name}</span>
                 {checked && <img src={eventsAsset('check.svg')} alt="" width={12} height={12} />}
               </button>

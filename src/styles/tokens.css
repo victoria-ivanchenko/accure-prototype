@@ -114,3 +114,18 @@ button {
   --chart-grid: #f0f0f0;
   --chart-label: #6a7282;
 }
+
+/* Heat Map tokens (ACCURE x SMA). */
+:root {
+  --heat-normal: #6ee7b7;
+  --heat-warning: #fde047;
+  --heat-critical: #fca5a5;
+  --amber-200: #fde68a;
+  --yellow-500: #eab308;
+  --yellow-700: #a16207;
+  --green-700: #15803d;
+  --red-500: #ef4444;
+  --red-700: #b91c1c;
+  --soc-good: #37c799;
+  --soc-empty: #d9d9d9;
+}

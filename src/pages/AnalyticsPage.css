@@ -1,22 +1,22 @@
-.inverter {
+.analytics {
   min-height: 100vh;
   background: var(--background);
 }
 
-/* Top bar: date range select styled as the design's button. */
-.inverter__date {
+/* Top bar: date range select styled as the design's button (Inverter). */
+.analytics__date {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-.inverter__date img {
+.analytics__date img {
   position: absolute;
   left: 12px;
   pointer-events: none;
 }
 
-.inverter__date select {
+.analytics__date select {
   height: 33px;
   padding: 6px 12px 6px 32px;
   border: 1px solid var(--input);
@@ -28,15 +28,15 @@
   cursor: pointer;
 }
 
-.inverter__date select:hover {
+.analytics__date select:hover {
   background: var(--accent-muted);
 }
 
-.inverter-picker {
+.entity-picker {
   position: relative;
 }
 
-.inverter-picker__menu {
+.entity-picker__menu {
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
@@ -51,7 +51,7 @@
   box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
 }
 
-.inverter-picker__menu button {
+.entity-picker__menu button {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -65,37 +65,37 @@
   cursor: pointer;
 }
 
-.inverter-picker__menu button > span:nth-child(2) {
+.entity-picker__menu button > span:nth-child(2) {
   flex: 1;
 }
 
-.inverter-picker__menu button:hover {
+.entity-picker__menu button:hover {
   background: var(--muted);
 }
 
-.inverter-picker__menu button.is-checked {
+.entity-picker__menu button.is-checked {
   background: var(--sky-100);
 }
 
-.inverter-picker__menu button[aria-disabled='true'] {
+.entity-picker__menu button[aria-disabled='true'] {
   cursor: not-allowed;
 }
 
-.inverter-picker__swatch {
+.entity-picker__swatch {
   width: 10px;
   height: 10px;
   border-radius: 2px;
 }
 
 /* Layout: KPI row, two charts, KPI details. */
-.inverter__main {
+.analytics__main {
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding: 24px 24px 18px;
 }
 
-.inverter__kpis {
+.analytics__kpis {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 16px;
@@ -188,8 +188,11 @@
   letter-spacing: 0;
 }
 
-.kpi-tile__badge {
+.kpi-tile__tag {
   align-self: flex-end;
+}
+
+.kpi-tile__tag--badge {
   /* The design pins the badge 10px from the right edge and 15px from the bottom. */
   margin: 0 -7px 5px 0;
   height: 12px;
@@ -198,6 +201,16 @@
   background: var(--gray-400);
   font: 400 9px/11px var(--font-ui-alt);
   color: #fff;
+}
+
+/* Battery: slate pill, 13px above the tile's bottom edge. */
+.kpi-tile__tag--pill {
+  margin-bottom: 3px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--slate-100);
+  font: 500 12px/16px var(--font-body);
+  color: var(--muted-foreground);
 }
 
 .kpi-tile__soon {
@@ -209,7 +222,7 @@
 }
 
 /* Chart cards: SVG drawn in the design's 688 × 381 frame, scaled to the column. */
-.inverter__charts {
+.analytics__charts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -305,7 +318,7 @@
 }
 
 /* KPI details */
-.inverter__details {
+.analytics__details {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -318,12 +331,12 @@
   color: #000;
 }
 
-.inverter__details h2 {
+.analytics__details h2 {
   margin: 0;
   font: 500 16px/24px var(--font-ui-alt);
 }
 
-.inverter__details ul {
+.analytics__details ul {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -332,19 +345,19 @@
   list-style: none;
 }
 
-.inverter__details li {
+.analytics__details li {
   display: flex;
   align-items: center;
   gap: 12px;
   font: 400 16px/28px var(--font-ui-alt);
 }
 
-.inverter__details li img {
+.analytics__details li img {
   flex-shrink: 0;
 }
 
-.inverter__date select:focus-visible,
-.inverter-picker__menu button:focus-visible,
+.analytics__date select:focus-visible,
+.entity-picker__menu button:focus-visible,
 .kpi-tile:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;

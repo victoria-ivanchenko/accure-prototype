@@ -1,0 +1,452 @@
+.heatmap {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.heatmap__body {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Left: toolbar, title and grid (923 wide at 1440). */
+.heatmap__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+}
+
+.heatmap__toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hm-menu {
+  position: relative;
+}
+
+.hm-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hm-button:hover {
+  background: var(--muted);
+}
+
+.hm-menu__list {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+
+.hm-menu__list--start {
+  left: 0;
+}
+
+.hm-menu__list--end {
+  right: 0;
+}
+
+.hm-menu__list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hm-menu__list button:hover,
+.hm-menu__list button:focus-visible {
+  background: var(--muted);
+}
+
+.hm-menu__list button[aria-checked='true'] {
+  background: var(--sky-100);
+}
+
+.heatmap__title {
+  margin: 0;
+  font: 500 14px/20px var(--font-body);
+  color: var(--foreground);
+}
+
+.heatmap__area {
+  position: relative;
+}
+
+.heatmap__grid {
+  border-radius: 4px;
+}
+
+.heatmap__grid svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+}
+
+.heatmap__dates text,
+.heatmap__units text {
+  font: 400 12px/18px var(--font-body);
+  fill: var(--muted-foreground);
+}
+
+.heatmap__marked {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.heatmap__hover,
+.heatmap__cursor {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+/* The keyboard cursor only shows while the grid has focus. */
+.heatmap__cursor {
+  display: none;
+}
+
+.heatmap__grid:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.heatmap__grid:focus-visible .heatmap__cursor {
+  display: inline;
+}
+
+/* Cell popover (design "Frame 130"). */
+.heatmap__popover {
+  position: absolute;
+  z-index: 10;
+  width: 300px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 10px 15px rgb(141 145 158 / 0.1);
+}
+
+.heatmap__popover:focus {
+  outline: none;
+}
+
+.heatmap__popover-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.heatmap__popover-head h2 {
+  margin: 0;
+  font: 600 20px/28px var(--font-ui-alt);
+  color: var(--foreground);
+}
+
+.heatmap__popover-head span {
+  grid-row: 2;
+  font: 400 12px/16px var(--font-ui-alt);
+  color: var(--muted-foreground);
+}
+
+.heatmap__popover-head button {
+  grid-row: 1;
+  grid-column: 2;
+  display: flex;
+  padding: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.heatmap__popover-head button:hover {
+  background: var(--muted);
+}
+
+/* Unit details: shared by the popover and the Systems panel. */
+.unit-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.unit-details__section {
+  padding: 12px;
+  font-family: var(--font-ui-alt);
+  color: var(--foreground);
+}
+
+.unit-details__section + .unit-details__section {
+  border-top: 1px solid var(--border-strong);
+}
+
+.unit-details__section h3 {
+  margin: 0 0 4px;
+  font: 600 14px/20px var(--font-ui-alt);
+}
+
+.unit-details dl {
+  margin: 0;
+}
+
+.unit-details__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  font: 400 14px/20px var(--font-ui-alt);
+}
+
+.unit-details__row dt {
+  color: var(--foreground);
+}
+
+.unit-details__row dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+.unit-details__logs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 14px/20px var(--font-ui-alt);
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.soc-bars {
+  display: flex;
+  gap: 2px;
+}
+
+.soc-bars i {
+  width: 2px;
+  height: 12px;
+  background: var(--soc-empty);
+}
+
+.status-chip {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font: 500 12px/16px var(--font-body);
+  white-space: nowrap;
+}
+
+.status-chip--normal {
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.status-chip--warning {
+  background: var(--amber-200);
+  color: var(--yellow-700);
+}
+
+.status-chip--critical {
+  background: var(--red-200);
+  color: var(--red-700);
+}
+
+/* Right: the Systems panel, pinned under the top bar. */
+.systems {
+  position: sticky;
+  top: var(--list-bar-height);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 469px;
+  height: calc(100vh - var(--list-bar-height));
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: #fff;
+}
+
+.systems--collapsed {
+  width: 56px;
+  align-items: center;
+  padding-top: 16px;
+}
+
+.systems__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* 88px tall with the border, as in the design. */
+  padding: 12px 16px 15px;
+  border-bottom: 1px solid rgb(0 0 0 / 0.1);
+  background: var(--slate-100);
+}
+
+.systems__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.systems__title-row h2 {
+  margin: 0;
+  font: 600 20px/28px var(--font-ui-alt);
+  color: var(--foreground);
+}
+
+.systems__actions {
+  display: flex;
+  gap: 16px;
+}
+
+.systems__icon-button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.systems__icon-button:hover {
+  background: var(--border);
+}
+
+.systems__collapse-icon {
+  /* The design shows the exported "|←" icon turned to "→|". */
+  transform: rotate(180deg);
+}
+
+.systems__sort {
+  display: flex;
+  justify-content: space-between;
+}
+
+.systems__sort button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 14px/20px var(--font-ui-alt);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.systems__sort-arrow.is-descending {
+  transform: rotate(180deg);
+}
+
+.systems__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 8px;
+  list-style: none;
+}
+
+.systems__item {
+  border-radius: var(--radius-sm);
+}
+
+.systems__item:nth-child(even),
+.systems__item.is-open {
+  background: var(--muted);
+}
+
+.systems__item.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.systems__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.systems__row:hover {
+  background: var(--slate-100);
+}
+
+.systems__name {
+  flex: 1;
+  font: 500 14px/20px var(--font-body);
+  color: var(--foreground);
+}
+
+.systems__chevron {
+  transform: rotate(90deg);
+}
+
+.is-open .systems__chevron {
+  transform: rotate(-90deg);
+}
+
+.systems__details {
+  margin: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.hm-button:focus-visible,
+.hm-menu__list button:focus-visible,
+.systems__icon-button:focus-visible,
+.systems__sort button:focus-visible,
+.systems__row:focus-visible,
+.unit-details__logs:focus-visible,
+.heatmap__popover-head button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

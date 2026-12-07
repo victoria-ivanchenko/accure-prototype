@@ -1,0 +1,40 @@
+.date-button {
+  position: relative;
+  display: flex;
+}
+
+.date-button__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.date-button__button:hover {
+  background: var(--muted);
+}
+
+.date-button__button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Kept in the layout (invisible) so the native picker opens under the button. */
+.date-button__input {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}

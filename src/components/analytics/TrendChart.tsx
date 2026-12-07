@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { dayOf, formatDay, formatKpi, inverters, trends, type InverterId, type Kpi } from '../../data/inverter';
+import { dayOf, formatDay, formatKpi, type Entity, type Kpi } from '../../data/analytics';
 
 // Geometry of the design's "Trend Analysis" card (688 × 381).
 const W = 688;
@@ -12,16 +12,20 @@ const TICKS = 7;
 
 type TrendChartProps = {
   kpi: Kpi;
+  entities: Entity[];
+  /** 90 days per entity for this KPI. */
+  trend: Record<string, number[]>;
   range: number;
-  selected: InverterId[];
+  endDate: Date;
+  selected: string[];
 };
 
-export function TrendChart({ kpi, range, selected }: TrendChartProps) {
+export function TrendChart({ kpi, entities, trend, range, endDate, selected }: TrendChartProps) {
   const [hover, setHover] = useState<number | null>(null);
   const [min, max] = kpi.domain;
-  const series = inverters
-    .filter((i) => selected.includes(i.id))
-    .map((inv) => ({ ...inv, values: trends[kpi.key][inv.id].slice(-range) }));
+  const series = entities
+    .filter((e) => selected.includes(e.id))
+    .map((e) => ({ ...e, values: trend[e.id].slice(-range) }));
 
   const x = (i: number) => X0 + (range === 1 ? 0 : (i / (range - 1)) * (X1 - X0));
   const y = (v: number) => Y1 - ((v - min) / (max - min)) * (Y1 - Y0);
@@ -46,7 +50,7 @@ export function TrendChart({ kpi, range, selected }: TrendChartProps) {
         <p>Last {range} Days</p>
       </header>
 
-      <svg className="chart-card__svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={`${kpi.title} per inverter over the last ${range} days`}>
+      <svg className="chart-card__svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={`${kpi.title} per entity over the last ${range} days`}>
         <g stroke="var(--chart-grid)">
           {yTicks.map((t) => (
             <line key={t} x1={X0} x2={X1} y1={y(t)} y2={y(t)} />
@@ -68,7 +72,7 @@ export function TrendChart({ kpi, range, selected }: TrendChartProps) {
           ))}
           {ticks.map((t) => (
             <text key={t} x={x(t)} y={Y1 + 17} textAnchor="middle">
-              {formatDay(dayOf(t, range))}
+              {formatDay(dayOf(t, range, endDate))}
             </text>
           ))}
         </g>
@@ -101,11 +105,11 @@ export function TrendChart({ kpi, range, selected }: TrendChartProps) {
 
       {hover !== null && (
         <div className="chart-tooltip" style={{ left: `${(tipLeft / W) * 100}%`, top: `${(Y0 / H) * 100}%` }} aria-hidden="true">
-          <strong>{formatDay(dayOf(hover, range))}</strong>
+          <strong>{formatDay(dayOf(hover, range, endDate))}</strong>
           {series.map((s) => (
             <span key={s.id}>
               <i style={{ background: s.color }} />
-              {s.name}: {formatKpi(kpi, s.values[hover])} {kpi.unit}
+              {s.name}: {formatKpi(kpi, s.values[hover])} {kpi.unit || kpi.title}
             </span>
           ))}
         </div>

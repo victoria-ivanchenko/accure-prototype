@@ -31,7 +31,7 @@ const groups: NavGroup[] = [
     gap: 'tight',
     items: [
       { label: 'Inverter', icon: 'nav-gauge.svg', href: '#/inverter' },
-      { label: 'Battery', icon: 'nav-zap.svg', badge: true },
+      { label: 'Battery', icon: 'nav-zap.svg', href: '#/battery', badge: true },
     ],
   },
   {
@@ -39,7 +39,7 @@ const groups: NavGroup[] = [
     toggle: 'chevron-down-alt.svg',
     gap: 'tight',
     items: [
-      { label: 'Heat Map', icon: 'nav-heat-map.svg' },
+      { label: 'Heat Map', icon: 'nav-heat-map.svg', href: '#/heatmap' },
       { label: 'Site Map', icon: 'nav-site-map.svg' },
       { label: 'Data Explorer', icon: 'nav-data-explorer.svg', href: '#/power' },
     ],

@@ -34,6 +34,13 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - select a KPI tile to chart it in **Trend Analysis** and explain it in **KPI Details**; hover the chart for the values of each day
   - the inverter pill picks Inverter 01, Inverter 02 or both (tiles show the mean of the selected ones); the date button switches between the last 7, 30 and 90 days
   - hover a bar segment in **Inverter Online (Latest)** for its hours; `#/inverter/dev` shows the "In Development" frame, where Lifetime Score is **Coming soon**
+- **Battery** (`#/battery`, Figma node `14051:18420`; open it from **Battery** under Monitoring in the sidebar):
+  - the same layout as Inverter Analytics, for Plant A and Plant B: select a KPI tile to chart it and read its **Key Insights & Recommendations**
+  - the date button moves the last day of the 30-day trend (Nov 9, 2025 back to mid-September); hover **Available Energy** for the MWh of each segment
+- **Heat Map** (`#/heatmap`, Figma node `14051:30940`; open it from **Heat Map** in the sidebar):
+  - one row per inverter, one column per week: click a cell, or focus the grid and use the arrow keys and Enter, to see its status, logs, SOC and specifications
+  - the parameter button switches the KPI the colours show; **Timeline analysis** shows the last 12, 6 or 3 months
+  - the date button picks the week the **Systems** list reports on (outlined in the grid); expand a system for its details, sort by unit or BMS SOC, download the list as CSV or hide the panel
 
 ## Run
 
