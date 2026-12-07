@@ -1,0 +1,92 @@
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: 49px;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.topbar__collapsed-nav {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  width: 241px;
+  padding: 0 24px;
+  border-right: 1px solid var(--border-strong);
+}
+
+.topbar__open-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: 500 16px/24px var(--font-body);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 20px;
+}
+
+.topbar__title {
+  font: 500 16px/24px var(--font-body);
+  color: var(--foreground);
+}
+
+.topbar__plant {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--sky-100);
+  font: 500 16px/24px var(--font-body);
+  color: var(--accent-foreground);
+  cursor: pointer;
+}
+
+.topbar__actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  padding-right: 9px;
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 7px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.outline-button:hover {
+  background: var(--muted);
+}
+
+.outline-button:focus-visible,
+.topbar__plant:focus-visible,
+.topbar__open-nav:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.outline-button--icon {
+  padding: 8px 12px;
+}

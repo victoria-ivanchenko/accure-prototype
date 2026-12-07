@@ -1,0 +1,107 @@
+import { asset } from './icons';
+import './Sidebar.css';
+
+type NavItem = { label: string; icon: string; active?: boolean; badge?: boolean };
+type NavGroup = { title: string; toggle?: string; tracked?: boolean; gap: 'tight' | 'loose'; items: NavItem[] };
+
+const groups: NavGroup[] = [
+  {
+    title: 'Home',
+    tracked: true,
+    gap: 'loose',
+    items: [
+      { label: 'Portfolio Overview', icon: 'layout-dashboard.svg', active: true },
+      { label: 'Service', icon: 'nav-service.svg' },
+    ],
+  },
+  {
+    title: 'Operation',
+    tracked: true,
+    toggle: 'chevron-down.svg',
+    gap: 'loose',
+    items: [
+      { label: 'Alerts', icon: 'nav-alerts.svg' },
+      { label: 'Tickets', icon: 'nav-tickets.svg' },
+      { label: 'Event Logs', icon: 'nav-event-logs.svg' },
+      { label: 'Documents', icon: 'nav-documents.svg' },
+    ],
+  },
+  {
+    title: 'Monitoring',
+    toggle: 'chevron-down.svg',
+    gap: 'tight',
+    items: [
+      { label: 'Inverter', icon: 'nav-gauge.svg' },
+      { label: 'Battery', icon: 'nav-zap.svg', badge: true },
+    ],
+  },
+  {
+    title: 'System Engineering',
+    toggle: 'chevron-down-alt.svg',
+    gap: 'tight',
+    items: [
+      { label: 'Heat Map', icon: 'nav-heat-map.svg' },
+      { label: 'Site Map', icon: 'nav-site-map.svg' },
+      { label: 'Data Explorer', icon: 'nav-data-explorer.svg' },
+    ],
+  },
+];
+
+export function Sidebar({ onClose }: { onClose: () => void }) {
+  return (
+    <aside className="sidebar">
+      <div className="sidebar__brand">
+        <img src={asset('sma-logo.svg')} alt="SMA" width={50} height={31} />
+        <button type="button" className="icon-button" onClick={onClose} aria-label="Collapse navigation">
+          <img src={asset('close-navigation.svg')} alt="" width={24} height={24} />
+        </button>
+      </div>
+
+      <nav className="sidebar__menu" aria-label="Main">
+        {groups.map((group) => (
+          <div key={group.title} className={`sidebar__group sidebar__group--${group.gap}`}>
+            <div className="sidebar__group-title">
+              <span className={group.tracked ? 'is-tracked' : undefined}>{group.title}</span>
+              {group.toggle && <img src={asset(group.toggle)} alt="" width={20} height={20} />}
+            </div>
+            <ul className="sidebar__items">
+              {group.items.map((item) => (
+                <li key={item.label}>
+                  <a href="#/dashboard" className={`sidebar__item${item.active ? ' is-active' : ''}`} aria-current={item.active ? 'page' : undefined}>
+                    <img src={asset(item.icon)} alt="" width={20} height={20} />
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="bess-tag">
+                        <img src={asset('bess-pro-tag.svg')} alt="" width={16} height={16} />
+                        BESS pro
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="sidebar__footer">
+        <div className="sidebar__tiers">
+          <span className="tier tier--predict"><img src={asset('tier-predict.svg')} alt="" width={16} height={16} /></span>
+          <span className="tier tier--monitor"><img src={asset('tier-monitor.svg')} alt="" width={16} height={16} /></span>
+          <span className="tier tier--bess"><img src={asset('tier-bess.svg')} alt="" width={16} height={16} /></span>
+          <span className="sidebar__tiers-label">Pro Tiers Active</span>
+        </div>
+        <button type="button" className="sidebar__user">
+          <span className="sidebar__avatar">
+            <img src={asset('sma-avatar.png')} alt="" width={24} height={15} />
+          </span>
+          <span className="sidebar__user-text">
+            <span className="sidebar__user-name">User Name</span>
+            <span className="sidebar__user-org">SMA</span>
+          </span>
+          <img src={asset('chevron-right.svg')} alt="" width={20} height={20} />
+        </button>
+      </div>
+    </aside>
+  );
+}

@@ -1,0 +1,60 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+
+.metrics__cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 47px;
+  padding: 8px 32px 9px 33px;
+  font: 400 14px/20px var(--font-body);
+  color: #000;
+  white-space: nowrap;
+}
+
+.metrics__cell:not(:nth-child(3n + 1)) { border-left: 1px solid var(--border); }
+.metrics__cell:nth-child(n + 4) { border-top: 1px solid var(--border); }
+
+.metrics__cell dt { margin: 0; }
+
+.metrics__cell dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: pre;
+}
+
+.sun-path {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sun-path__time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.sun-path__track {
+  position: relative;
+  width: 70px;
+  height: 8px;
+  border-radius: 100px;
+  background: var(--border);
+}
+
+.sun-path__progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40px;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--amber-300), var(--amber-400));
+}

@@ -1,0 +1,198 @@
+.station-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.station-list__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.station-list__title {
+  margin: 0;
+  font: 600 14px/20px var(--font-body);
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+  color: var(--slate-600);
+}
+
+.station-list__filters {
+  display: flex;
+  gap: 16px;
+}
+
+.station-list__filter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 14px/20px var(--font-body);
+  color: #000;
+  cursor: pointer;
+}
+
+.station-list__chevron {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.station-list__chevron img {
+  position: absolute;
+  top: 6.45px;
+  left: 4.32px;
+}
+
+.station-table {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+
+.station-table__row {
+  display: grid;
+  grid-template-columns: 270px 180px 180px 180px minmax(291px, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.station-table__row > div {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 10px 12px;
+  font: 400 14px/20px var(--font-body);
+  color: #000;
+}
+
+.station-table__row > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.station-table__row--head {
+  background: var(--muted);
+}
+
+.station-table__row--head > div {
+  padding: 12px 16px;
+}
+
+.station-table > :last-child {
+  border-bottom: 0;
+}
+
+.station-table__name {
+  gap: 28px;
+  padding-left: 24px !important;
+}
+
+.station-table__name span {
+  font: 700 16px/24px var(--font-body);
+  color: var(--foreground);
+}
+
+.station-table__strong {
+  font-weight: 600 !important;
+}
+
+.qty b {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.qty small {
+  margin-left: -1px;
+  font: 400 12px/16px var(--font-body);
+  color: var(--slate-600);
+}
+
+.qty--plain {
+  font-weight: 600;
+}
+
+.station-table__alerts {
+  justify-content: space-between;
+  padding: 0 16px 0 0 !important;
+}
+
+.station-table__counts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 120px;
+  height: 100%;
+  padding-left: 16px;
+}
+
+.station-table__counts > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.station-table__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.station-table__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.station-table__expand img {
+  transition: transform 150ms ease;
+}
+
+.station-table__expand.is-open img {
+  transform: rotate(180deg);
+}
+
+/* Third level: battery enclosures under an open station. */
+.enclosure-row {
+  display: grid;
+  grid-template-columns: 271px 1fr;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+}
+
+.enclosure-row > div {
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+.enclosure-row__name {
+  gap: 8px;
+  padding-left: 12px;
+  font: 700 16px/24px var(--font-body);
+  color: var(--foreground);
+}
+
+.enclosure-row__details {
+  justify-content: space-between;
+  padding: 0 17px 0 33px;
+  border-left: 1px solid var(--border);
+}
+
+.enclosure-row__facts {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font: 400 14px/20px var(--font-body);
+  color: #000;
+  white-space: nowrap;
+}
+
+.enclosure-row__facts b {
+  font-weight: 600;
+}

@@ -35,3 +35,26 @@ body {
 #root {
   min-height: 100vh;
 }
+
+/* Dashboard tokens (ACCURE x SMA). */
+:root {
+  --font-ui-alt: 'Barlow', system-ui, sans-serif;
+  --muted: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #e5e7eb;
+  --sky-100: #e0f2fe;
+  --accent-muted: #f0f9ff;
+  --accent-foreground: #005088;
+  --slate-100: #f1f5f9;
+  --slate-500: #64748b;
+  --gray-600: #4b5563;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --shadow-2xl: 0 25px 50px -12px rgba(40, 46, 60, 0.09);
+  --shadow-menu: 0 25px 50px 0 rgba(40, 46, 60, 0.09);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}

@@ -1,0 +1,115 @@
+.export {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 340px;
+  max-width: 100%;
+}
+
+.export__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.export__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 600 18px/28px var(--font-headlines);
+  color: var(--foreground);
+}
+
+.export__intro {
+  margin: 0;
+  font: 400 14px/20px var(--font-ui-alt);
+  color: var(--slate-600);
+}
+
+.export__intro span {
+  color: var(--foreground);
+}
+
+.export__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.export__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: 500 14px/20px var(--font-body);
+  color: var(--foreground);
+}
+
+.export__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.export__control select,
+.export__control input {
+  width: 100%;
+  height: 38px;
+  padding: 8px 36px 8px 12px;
+  border: 1px solid #f1f2f4;
+  border-radius: 6px;
+  background: #fff;
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  appearance: none;
+  outline: none;
+}
+
+.export__control select:focus-visible,
+.export__control input:focus-visible {
+  border-color: var(--focus);
+}
+
+.export__control .is-placeholder {
+  color: var(--slate-500);
+}
+
+/* Hide the browser's own date text and picker icon until a value is chosen. */
+.export__control input.is-placeholder::-webkit-datetime-edit {
+  color: transparent;
+}
+
+.export__control input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.export__placeholder {
+  position: absolute;
+  left: 13px;
+  font: 400 14px/20px var(--font-body);
+  color: var(--slate-500);
+  pointer-events: none;
+}
+
+.export__control > img {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+}
+
+.export__error {
+  margin: 0;
+  font: 400 14px/20px var(--font-body);
+  color: var(--destructive);
+}
+
+.export__submit {
+  width: 100%;
+  font-family: var(--font-ui-alt);
+  color: #fff;
+}

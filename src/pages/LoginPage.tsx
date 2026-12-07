@@ -33,7 +33,9 @@ export function LoginPage() {
 
     // Prototype only: there is no backend, so simulate a short sign-in.
     setSubmitting(true);
-    window.setTimeout(() => setSubmitting(false), 1000);
+    window.setTimeout(() => {
+      window.location.hash = '#/dashboard';
+    }, 800);
   }
 
   return (
