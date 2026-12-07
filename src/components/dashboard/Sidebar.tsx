@@ -40,7 +40,7 @@ const groups: NavGroup[] = [
     gap: 'tight',
     items: [
       { label: 'Heat Map', icon: 'nav-heat-map.svg', href: '#/heatmap' },
-      { label: 'Site Map', icon: 'nav-site-map.svg' },
+      { label: 'Site Map', icon: 'nav-site-map.svg', href: '#/sitemap' },
       { label: 'Data Explorer', icon: 'nav-data-explorer.svg', href: '#/power' },
     ],
   },

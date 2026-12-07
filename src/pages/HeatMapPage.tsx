@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
-import { LAST_DATE, START_DATE, WEEKS, parameters, statuses, timelines, weekOf, type Parameter } from '../data/heatmap';
+import { useCallback, useMemo, useState } from 'react';
+import { formatDate } from '../data/analytics';
+import { LAST_DATE, START_DATE, WEEKS, formatPercent, parameters, socOffset, statuses, timelines, units, weekOf, type Parameter, type Status, type Unit } from '../data/heatmap';
 import { ListTopBar } from '../components/ListTopBar';
 import { DateButton } from '../components/DateButton';
 import { powerIcon } from '../components/power/icons';
@@ -8,7 +9,8 @@ import { eventsAsset } from '../components/events/icons';
 import { heatmapAsset } from '../components/heatmap/icons';
 import { MenuButton } from '../components/heatmap/MenuButton';
 import { HeatMapGrid } from '../components/heatmap/HeatMapGrid';
-import { SystemsPanel } from '../components/heatmap/SystemsPanel';
+import { UnitDetails } from '../components/heatmap/UnitDetails';
+import { SystemsPanel } from '../components/systems/SystemsPanel';
 import './HeatMapPage.css';
 
 const timelineLabels = timelines.map((t) => t.label);
@@ -26,7 +28,14 @@ export function HeatMapPage() {
   const weeks = useMemo(() => Array.from({ length: weekCount }, (_, i) => WEEKS - weekCount + i), [weekCount]);
   const rows = useMemo(() => statuses[parameter].map((row) => row.slice(WEEKS - weekCount)), [parameter, weekCount]);
   const week = weekOf(date);
-  const current = useMemo(() => statuses[parameter].map((row) => row[week]), [parameter, week]);
+  const [expanded, setExpanded] = useState<string | null>(null);
+
+  // The Systems list reports each unit's status in the week of the top bar date.
+  const items = useMemo(
+    () => units.map((unit) => ({ ...unit, id: unit.code, status: statuses[parameter][unit.index][week] as Status })),
+    [parameter, week],
+  );
+  const bmsSoc = useCallback((unit: Unit) => unit.bmsSoc, []);
 
   return (
     <div className="heatmap">
@@ -71,7 +80,21 @@ export function HeatMapPage() {
           <HeatMapGrid rows={rows} weeks={weeks} markedColumn={weeks.indexOf(week)} />
         </main>
 
-        <SystemsPanel statuses={current} date={date} collapsed={collapsed} onCollapsedChange={setCollapsed} />
+        <SystemsPanel
+          items={items}
+          sortLabel="BMS SOC"
+          sortValue={bmsSoc}
+          renderDetails={(unit) => <UnitDetails unit={unit} status={unit.status} />}
+          csv={{
+            filename: `systems-${date.toISOString().slice(0, 10)}.csv`,
+            header: ['Unit', 'Name', `Status (${formatDate(date)})`, 'Accure SOC', 'BMS SOC', 'SOC Offset', 'Log entries', ...units[0].specs.map(([label]) => label)],
+            row: (u) => [u.code, u.name, u.status, formatPercent(u.accureSoc), formatPercent(u.bmsSoc), formatPercent(socOffset(u), true), u.logs, ...u.specs.map(([, v]) => v)],
+          }}
+          expanded={expanded}
+          onExpandedChange={setExpanded}
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+        />
       </div>
 
     </div>

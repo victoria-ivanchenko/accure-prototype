@@ -41,6 +41,10 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - one row per inverter, one column per week: click a cell, or focus the grid and use the arrow keys and Enter, to see its status, logs, SOC and specifications
   - the parameter button switches the KPI the colours show; **Timeline analysis** shows the last 12, 6 or 3 months
   - the date button picks the week the **Systems** list reports on (outlined in the grid); expand a system for its details, sort by unit or BMS SOC, download the list as CSV or hide the panel
+- **Site Map** (`#/sitemap`, Figma node `14051:49011`; open it from **Site Map** in the sidebar):
+  - Site A, its stations, inverters, battery enclosures and racks as a tree: the eye button under a card shows or hides the units below it, the chevron shows or hides the card's values
+  - **Expand all** / **Collapse all** shows or hides the values on every card; drag (or use the arrow keys) to pan, scroll or use the zoom buttons to zoom
+  - click a card to open it in the **Systems** list, or open a row in the list to find its card on the map; the list sorts by alert state or unit and downloads as CSV
 
 ## Run
 

@@ -1,7 +1,8 @@
 // Heat Map screen (Figma section "Heat Map", node 14051:30940). Sample data.
 import { random } from './analytics';
+import type { Status } from './status';
 
-export type Status = 'Normal' | 'Warning' | 'Critical';
+export type { Status } from './status';
 
 export const statusColor: Record<Status, string> = {
   Normal: 'var(--heat-normal)',
@@ -9,12 +10,6 @@ export const statusColor: Record<Status, string> = {
   Critical: 'var(--heat-critical)',
 };
 
-/** Colour of the SOC values and bars in the unit details. */
-export const socColor: Record<Status, string> = {
-  Normal: 'var(--soc-good)',
-  Warning: 'var(--yellow-500)',
-  Critical: 'var(--red-500)',
-};
 
 /** The heat map's first column is the week of Jan 1, 2025; one column per week. */
 export const START_DATE = new Date(Date.UTC(2025, 0, 1));

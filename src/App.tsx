@@ -8,8 +8,9 @@ import { EventLogsPage } from './pages/EventLogsPage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { BatteryPage, InverterPage } from './pages/AnalyticsPage';
 import { HeatMapPage } from './pages/HeatMapPage';
+import { SiteMapPage } from './pages/SiteMapPage';
 
-type Route = 'login' | 'dashboard' | 'power' | 'alerts' | 'tickets' | 'events' | 'documents' | 'inverter' | 'battery' | 'heatmap';
+type Route = 'login' | 'dashboard' | 'power' | 'alerts' | 'tickets' | 'events' | 'documents' | 'inverter' | 'battery' | 'heatmap' | 'sitemap';
 
 const currentRoute = (): Route => {
   const hash = window.location.hash;
@@ -22,10 +23,11 @@ const currentRoute = (): Route => {
   if (hash.startsWith('#/inverter')) return 'inverter';
   if (hash.startsWith('#/battery')) return 'battery';
   if (hash.startsWith('#/heatmap')) return 'heatmap';
+  if (hash.startsWith('#/sitemap')) return 'sitemap';
   return 'login';
 };
 
-/** Minimal hash routing: #/ login, #/dashboard portfolio overview, #/power the Power screen, #/alerts the Alerts screen, #/tickets the Tickets screen, #/events the Event Logs screen, #/documents the Documents screen, #/inverter Inverter Analytics, #/battery Battery, #/heatmap Heat Map. */
+/** Minimal hash routing: #/ login, #/dashboard portfolio overview, #/power the Power screen, #/alerts the Alerts screen, #/tickets the Tickets screen, #/events the Event Logs screen, #/documents the Documents screen, #/inverter Inverter Analytics, #/battery Battery, #/heatmap Heat Map, #/sitemap Site Map. */
 export function App() {
   const [route, setRoute] = useState(currentRoute);
 
@@ -44,5 +46,6 @@ export function App() {
   if (route === 'inverter') return <InverterPage />;
   if (route === 'battery') return <BatteryPage />;
   if (route === 'heatmap') return <HeatMapPage />;
+  if (route === 'sitemap') return <SiteMapPage />;
   return <LoginPage />;
 }

@@ -1,0 +1,351 @@
+.sitemap {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.sitemap__body {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* The pannable, zoomable canvas left of the Systems panel. */
+.sitemap__canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(100vh - var(--list-bar-height));
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.sitemap__canvas:active {
+  cursor: grabbing;
+}
+
+.sitemap__canvas:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.sitemap__tree {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.sitemap__button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 11px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.sitemap__button:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.sitemap__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.sitemap__all {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+}
+
+.sitemap__zoom {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sitemap__zoom-row {
+  display: flex;
+  gap: 4px;
+}
+
+.sitemap__icon {
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+}
+
+.sitemap__zoom-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sitemap__zoom-select select {
+  width: 72px;
+  height: 32px;
+  padding: 6px 28px 6px 8px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 500 14px/20px var(--font-body);
+  color: var(--muted-foreground);
+  appearance: none;
+  cursor: pointer;
+}
+
+.sitemap__zoom-select img {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+}
+
+.sitemap__hint {
+  position: absolute;
+  bottom: 24px;
+  left: 241px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 5px 9px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 400 14px/20px var(--font-body);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  cursor: default;
+}
+
+.sitemap__hint button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+}
+
+/* Tree: cards placed by the layout, connector lines in an SVG underneath, eye buttons on top. */
+.site-tree {
+  position: relative;
+}
+
+.site-tree__lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  stroke: var(--slate-300);
+  stroke-width: 1;
+}
+
+.site-tree__dash {
+  stroke-width: 2;
+  stroke-dasharray: 4.17 4.17;
+}
+
+.site-tree__cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-tree__cards .node-card {
+  position: absolute;
+}
+
+.site-tree__eye {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+/* Cards (design "Item Card"). */
+.node-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 160px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  font-family: var(--font-body);
+  color: var(--foreground);
+  cursor: default;
+}
+
+.node-card.is-wide {
+  width: 180px;
+}
+
+.node-card--warning {
+  border-color: transparent;
+  background: var(--amber-50);
+}
+
+.node-card--critical {
+  border-color: transparent;
+  background: var(--red-50);
+}
+
+.node-card:hover {
+  border-color: var(--slate-300);
+}
+
+.node-card.is-selected {
+  border-color: var(--primary);
+}
+
+.node-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Detailed site and station cards: a 56px header with the LED row at its foot. */
+.node-card.is-open:not(.is-wide) .node-card__head {
+  justify-content: space-between;
+  min-height: 56px;
+  gap: 4px;
+}
+
+.node-card__head--tight {
+  gap: 4px;
+}
+
+.node-card__badge {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--primary);
+  font: 500 12px/16px var(--font-body);
+  color: var(--secondary-foreground);
+}
+
+.node-card__select {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 16px/24px var(--font-body);
+  color: var(--foreground);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The name button covers the whole card, so a click anywhere selects it. */
+.node-card__select::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.node-card__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+}
+
+.node-card__toggle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+}
+
+.node-card__metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  margin: 0;
+  padding-top: 13px;
+}
+
+/* The design's divider is 128px wide, also on the wider cards. */
+.node-card__metrics::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 128px;
+  height: 1px;
+  background: var(--border);
+}
+
+.node-card__metrics div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.node-card__metrics dt {
+  font: 400 14px/20px var(--font-body);
+  color: var(--muted-foreground);
+}
+
+.node-card__metrics dd {
+  margin: 0;
+  font: 500 14px/20px var(--font-body);
+}
+
+.node-card__chip {
+  display: block;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font: 500 12px/16px var(--font-body);
+}
+
+.node-card__chip--good {
+  background: var(--green-50);
+  color: var(--green-700);
+}
+
+.node-card__chip--warn {
+  background: var(--amber-50);
+  color: var(--yellow-700);
+}
+
+.node-card__chip--bad {
+  background: var(--red-50);
+  color: var(--red-700);
+}
+
+.sitemap__button:focus-visible,
+.sitemap__zoom-select select:focus-visible,
+.sitemap__hint button:focus-visible,
+.site-tree__eye:focus-visible,
+.node-card__toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.node-card:has(.node-card__select:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
