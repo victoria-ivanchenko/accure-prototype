@@ -4,13 +4,14 @@ import { alertsAsset } from './icons';
 import { StackTemperatureChart } from './StackTemperatureChart';
 import './AlertOverview.css';
 
-type SectionProps = { title: string; defaultOpen?: boolean; children?: ReactNode };
+type SectionProps = { title: string; defaultOpen?: boolean; className?: string; children?: ReactNode };
 
-function Section({ title, defaultOpen = false, children }: SectionProps) {
+/** Collapsible panel section; also used by the Tickets details panel. */
+export function Section({ title, defaultOpen = false, className, children }: SectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const id = `overview-${title.toLowerCase().replace(/[^a-z]+/g, '-')}`;
   return (
-    <section className="overview-section">
+    <section className={`overview-section${className ? ` ${className}` : ''}`}>
       <h3 className="overview-section__heading">
         <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls={id}>
           <span>{title}</span>

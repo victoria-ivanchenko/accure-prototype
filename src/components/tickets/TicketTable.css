@@ -1,0 +1,113 @@
+/* Tickets reuse the alert table styles; these are the differences. */
+.ticket-group__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ticket-group__add {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+.ticket-group__add:hover {
+  background: var(--accent-foreground);
+  filter: brightness(1.15);
+}
+
+.ticket-group__count {
+  font: 400 16px/24px var(--font-body);
+  color: var(--slate-600);
+  text-align: right;
+}
+
+.ticket-group__add:focus-visible,
+.ticket-checkbox:focus-visible,
+.ticket-table__open:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.ticket-table__center {
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+.ticket-table tbody th {
+  font-weight: 400;
+}
+
+.ticket-table__open {
+  display: block;
+  max-width: 198px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ticket-checkbox {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid rgb(107 114 128 / 0.4);
+  border-radius: 4px;
+  background: rgb(241 242 244 / 0.2);
+  appearance: none;
+  cursor: pointer;
+}
+
+.ticket-checkbox:checked {
+  border-color: var(--primary);
+  background: var(--primary) url('../../assets/tickets/check.svg') center / 8px 8px no-repeat;
+}
+
+/* Priority and state tags */
+.ticket-tag {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font: 500 12px/16px var(--font-body);
+  white-space: nowrap;
+}
+
+.ticket-tag--priority-urgent {
+  background: var(--rose-50);
+  color: var(--destructive);
+}
+
+.ticket-tag--priority-high,
+.ticket-tag--state-in-progress {
+  background: var(--amber-50);
+  color: var(--amber-600);
+}
+
+.ticket-tag--priority-medium,
+.ticket-tag--state-in-review {
+  background: var(--sky-100);
+  color: var(--primary);
+}
+
+.ticket-tag--priority-low,
+.ticket-tag--state-done {
+  background: var(--green-100);
+  color: var(--green-800);
+}
+
+.ticket-tag--state-to-do {
+  background: var(--slate-100);
+  color: var(--slate-900);
+}
+
+.ticket-group + .ticket-group {
+  margin-top: 24px;
+}

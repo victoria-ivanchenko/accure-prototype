@@ -1,17 +1,9 @@
 import { useState } from 'react';
 import { alertGroups, defaultColumns, type Alert, type ColumnKey } from '../data/alerts';
-import { powerIcon } from '../components/power/icons';
-import { alertsAsset } from '../components/alerts/icons';
+import { ListTopBar } from '../components/ListTopBar';
 import { AlertTable, type SortKey, type SortState } from '../components/alerts/AlertTable';
 import { AlertOverview } from '../components/alerts/AlertOverview';
 import './AlertsPage.css';
-
-const toolbar = [
-  { label: 'Filter', icon: 'sliders-horizontal.svg' },
-  { label: 'Sort', icon: 'sort-asc.svg' },
-  { label: 'Group', icon: 'layout-grid.svg' },
-  { label: 'Display', icon: 'columns.svg' },
-];
 
 export function AlertsPage() {
   const [columns, setColumns] = useState(defaultColumns);
@@ -56,31 +48,7 @@ export function AlertsPage() {
 
   return (
     <div className="alerts">
-      <header className="alerts-bar">
-        <div className="alerts-bar__brand">
-          <a className="alerts-bar__home" href="#/dashboard" aria-label="Alerts. Back to Portfolio Overview">
-            <img src={powerIcon('sidebar-open')} alt="" width={24} height={24} />
-            <span>Alerts</span>
-          </a>
-        </div>
-
-        <div className="alerts-bar__main">
-          <button type="button" className="alerts-pill">
-            <img src={powerIcon('map-pin')} alt="" width={24} height={24} />
-            <span>Portfolio</span>
-            <img src={alertsAsset('chevron-down.svg')} alt="" width={20} height={20} />
-          </button>
-
-          <div className="alerts-toolbar" role="group" aria-label="View options">
-            {toolbar.map((item) => (
-              <button key={item.label} type="button" className="alerts-toolbar__item">
-                <img src={alertsAsset(item.icon)} alt="" width={16} height={16} />
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
+      <ListTopBar title="Alerts" />
 
       <div className="alerts__body">
         <main className="alerts__tables" aria-label="Alerts by site">

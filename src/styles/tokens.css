@@ -70,6 +70,15 @@ button {
   --ink: #14161a;
 }
 
+/* Tickets tokens (ACCURE x SMA). */
+:root {
+  --slate-900: #0f172a;
+  --green-100: #dcfce7;
+  --green-800: #166534;
+  --red-50: #fef2f2;
+  --red-200: #fecaca;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

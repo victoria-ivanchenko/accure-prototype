@@ -17,6 +17,10 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - one table per site; System ID, device and Status stay pinned while the other columns scroll sideways
   - click a header to sort (descending, ascending, off); drag a header, or focus its handle and use the arrow keys, to reorder columns
   - click a row to open the alert overview on the right: root cause, stack temperature chart, details, logs and **Create Ticket**
+- **Tickets** (`#/tickets`, Figma node `14039:44524`; open it from **Tickets** in the sidebar):
+  - one table per plant with done checkboxes, priority and state tags; click a header to sort
+  - **+** next to a plant adds a ticket and opens it
+  - click a ticket to open Ticket Details: status, priority, due date, assignee, fix category and hours update the row; **Create SMA Service Ticket** sets the type and assignee
 
 ## Run
 
