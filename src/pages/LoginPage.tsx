@@ -9,7 +9,7 @@ import './LoginPage.css';
 
 type Errors = { email?: string; password?: string };
 
-// Prototype only: any valid email and password log in; these fill the form for a quick demo.
+// Prototype only: the form starts filled with a demo account; any valid email and password log in.
 const DEMO_EMAIL = 'demo@accure.io';
 const DEMO_PASSWORD = 'demo1234';
 
@@ -24,8 +24,8 @@ function validate(email: string, password: string): Errors {
 }
 
 export function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -45,12 +45,6 @@ export function LoginPage() {
     signIn();
   }
 
-  function signInWithDemo() {
-    setEmail(DEMO_EMAIL);
-    setPassword(DEMO_PASSWORD);
-    setErrors({});
-    signIn();
-  }
 
   return (
     <main className="login">
@@ -93,12 +87,6 @@ export function LoginPage() {
             <Button type="submit" disabled={submitting}>
               {submitting ? 'Logging in…' : 'Login'}
             </Button>
-            <p className="login__demo">
-              No account?{' '}
-              <button type="button" className="login__demo-link" onClick={signInWithDemo} disabled={submitting}>
-                Log in with the demo account
-              </button>
-            </p>
           </form>
         </div>
       </section>
