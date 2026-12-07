@@ -4,7 +4,7 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
 
 ## Screens
 
-- **Login** (`#/`): default, focused, filled and error states (Figma node `13171:36642`). Signing in opens the dashboard.
+- **Login** (`#/`): default, focused, filled and error states (Figma node `13171:36642`). Signing in opens the dashboard: any valid email and password work (there is no backend), or click **Log in with the demo account** for a one-click sign-in.
 - **Portfolio Overview** (`#/dashboard`, Figma node `13680:16703`):
   - plant list that expands into performance metrics and a station table, with battery enclosures under each station
   - "Units reporting" popover, "Open in" row menu, notification banner and notification centre

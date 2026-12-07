@@ -11,14 +11,14 @@ type Summary = { icon: string; value: string; label: string };
 
 // Collapsed and expanded rows show different alert summaries in the design.
 const collapsedSummary: Summary[] = [
-  { icon: 'plant-clipboard.svg', value: '5', label: 'tickets' },
-  { icon: 'plant-bell.svg', value: '5', label: 'alerts' },
+  { icon: 'plant-warning.svg', value: '5', label: 'warnings' },
+  { icon: 'plant-bell.svg', value: '5', label: 'notifications' },
   { icon: 'plant-check.svg', value: '5', label: 'resolved' },
   { icon: 'plant-sparkle.svg', value: 'Locked', label: 'insights' },
 ];
 
 const expandedSummary: Summary[] = [
-  { icon: 'expanded-clipboard.svg', value: '5', label: 'tickets' },
+  { icon: 'expanded-alert.svg', value: '5', label: 'alerts' },
   { icon: 'plant-check.svg', value: '5', label: 'resolved' },
   { icon: 'expanded-warning.svg', value: '5', label: 'warnings' },
   { icon: 'plant-sparkle.svg', value: 'Locked', label: 'insights' },

@@ -11,7 +11,6 @@ const groups: NavGroup[] = [
     gap: 'loose',
     items: [
       { label: 'Portfolio Overview', icon: 'layout-dashboard.svg', active: true },
-      { label: 'Service', icon: 'nav-service.svg' },
     ],
   },
   {
