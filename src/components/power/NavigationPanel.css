@@ -1,0 +1,230 @@
+/* Shared Power-screen controls. */
+.power-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.power-icon-button:focus-visible,
+.power-checkbox:focus-visible,
+.power-search:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.power-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 301px;
+  margin: 0 4px;
+  padding: 7px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  flex-shrink: 0;
+}
+
+.power-search input {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  appearance: none;
+}
+
+.power-search input::placeholder {
+  color: var(--foreground);
+}
+
+.power-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.power-checkbox {
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid rgb(107 114 128 / 0.4);
+  border-radius: 4px;
+  background: rgb(241 242 244 / 0.2);
+  appearance: none;
+  cursor: pointer;
+}
+
+.power-checkbox:checked,
+.power-checkbox:indeterminate {
+  border-color: #000;
+  background: #000;
+}
+
+.power-checkbox:checked::before {
+  content: '';
+  width: 8px;
+  height: 4px;
+  margin-top: -2px;
+  border-bottom: 1.5px solid #fff;
+  border-left: 1.5px solid #fff;
+  transform: rotate(-45deg);
+}
+
+.power-checkbox:indeterminate::before {
+  content: '';
+  width: 8px;
+  height: 1.5px;
+  background: #fff;
+}
+
+/* Navigation panel: a popover under the selection pill, or pinned to the left. */
+.nav-panel {
+  display: flex;
+  flex-direction: column;
+  width: 325px;
+}
+
+.nav-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--muted);
+}
+
+.nav-panel__title {
+  margin: 0;
+  font: 500 16px/24px var(--font-body);
+  color: #000;
+}
+
+.nav-panel__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nav-panel__pin {
+  width: 19px;
+  height: 24px;
+}
+
+.nav-panel__pin img {
+  transform: rotate(30deg);
+}
+
+/* Design note: in the popover the pin only shows on hover. */
+.nav-panel:not(.nav-panel--pinned) .nav-panel__pin {
+  opacity: 0;
+}
+
+.nav-panel:not(.nav-panel--pinned):hover .nav-panel__pin,
+.nav-panel__pin:focus-visible {
+  opacity: 1;
+}
+
+.nav-panel__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 384px;
+  padding: 12px 8px;
+  overflow-y: auto;
+  border: 1px solid var(--input);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--muted);
+}
+
+.nav-panel--pinned {
+  height: 100%;
+}
+
+.nav-panel--pinned .nav-panel__header {
+  border-radius: 0;
+}
+
+.nav-panel--pinned .nav-panel__body {
+  flex: 1;
+  height: auto;
+  padding-bottom: 8px;
+}
+
+.nav-panel--pinned.nav-panel--short {
+  height: auto;
+}
+
+.nav-panel--pinned.nav-panel--short .nav-panel__body {
+  flex: none;
+  height: 384px;
+}
+
+.nav-tree {
+  width: 100%;
+}
+
+.nav-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-tree__sites {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-tree__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.nav-tree__row--child {
+  padding-left: 28px;
+}
+
+.nav-tree__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nav-tree__toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.nav-tree__label {
+  font: 500 14px/20px var(--font-body);
+  color: #000;
+  white-space: nowrap;
+}
+
+.nav-tree__empty {
+  margin: 8px;
+  font: 400 14px/20px var(--font-body);
+  color: var(--muted-foreground);
+}

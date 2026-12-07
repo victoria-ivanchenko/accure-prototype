@@ -1,10 +1,18 @@
 import { useEffect, useState } from 'react';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { PowerPage } from './pages/PowerPage';
 
-const currentRoute = () => (window.location.hash.startsWith('#/dashboard') ? 'dashboard' : 'login');
+type Route = 'login' | 'dashboard' | 'power';
 
-/** Minimal hash routing: #/ shows the login, #/dashboard the portfolio overview. */
+const currentRoute = (): Route => {
+  const hash = window.location.hash;
+  if (hash.startsWith('#/dashboard')) return 'dashboard';
+  if (hash.startsWith('#/power')) return 'power';
+  return 'login';
+};
+
+/** Minimal hash routing: #/ login, #/dashboard portfolio overview, #/power the Power screen. */
 export function App() {
   const [route, setRoute] = useState(currentRoute);
 
@@ -14,5 +22,7 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  return route === 'dashboard' ? <DashboardPage /> : <LoginPage />;
+  if (route === 'dashboard') return <DashboardPage />;
+  if (route === 'power') return <PowerPage />;
+  return <LoginPage />;
 }

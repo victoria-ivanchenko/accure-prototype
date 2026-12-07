@@ -9,6 +9,10 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - plant list that expands into performance metrics and a station table, with battery enclosures under each station
   - "Units reporting" popover, "Open in" row menu, notification banner and notification centre
   - device details and Export Report modals, collapsible sidebar
+- **Power** (`#/power`, Figma node `6836:13658`; open it from **Data Explorer** in the sidebar):
+  - the site / container pill opens a navigation tree with search, Select All and per-site checkboxes
+  - pin the tree to keep it docked on the left; **Display 10/10** (or **Show filters** below 1280px) opens the Parameters panel
+  - parameter rows toggle channels 1, 2, 3 or All, and the panel title counts the selected channels
 
 ## Run
 

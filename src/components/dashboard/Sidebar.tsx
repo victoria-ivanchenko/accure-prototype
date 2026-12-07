@@ -1,7 +1,7 @@
 import { asset } from './icons';
 import './Sidebar.css';
 
-type NavItem = { label: string; icon: string; active?: boolean; badge?: boolean };
+type NavItem = { label: string; icon: string; href?: string; active?: boolean; badge?: boolean };
 type NavGroup = { title: string; toggle?: string; tracked?: boolean; gap: 'tight' | 'loose'; items: NavItem[] };
 
 const groups: NavGroup[] = [
@@ -41,7 +41,7 @@ const groups: NavGroup[] = [
     items: [
       { label: 'Heat Map', icon: 'nav-heat-map.svg' },
       { label: 'Site Map', icon: 'nav-site-map.svg' },
-      { label: 'Data Explorer', icon: 'nav-data-explorer.svg' },
+      { label: 'Data Explorer', icon: 'nav-data-explorer.svg', href: '#/power' },
     ],
   },
 ];
@@ -66,7 +66,7 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
             <ul className="sidebar__items">
               {group.items.map((item) => (
                 <li key={item.label}>
-                  <a href="#/dashboard" className={`sidebar__item${item.active ? ' is-active' : ''}`} aria-current={item.active ? 'page' : undefined}>
+                  <a href={item.href ?? '#/dashboard'} className={`sidebar__item${item.active ? ' is-active' : ''}`} aria-current={item.active ? 'page' : undefined}>
                     <img src={asset(item.icon)} alt="" width={20} height={20} />
                     <span>{item.label}</span>
                     {item.badge && (

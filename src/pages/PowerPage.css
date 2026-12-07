@@ -1,0 +1,217 @@
+.power {
+  --bar-height: 49px;
+  --brand-width: 241px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.power--compact {
+  --bar-height: 46px;
+  --brand-width: 205px;
+}
+
+/* Top bar */
+.power-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  height: var(--bar-height);
+  border-bottom: 1px solid var(--border);
+}
+
+.power--compact .power-bar {
+  border-bottom-color: var(--border-strong);
+}
+
+.power-bar__brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: var(--brand-width);
+  padding: 0 16px 0 24px;
+  background: var(--muted);
+}
+
+.power-bar__home {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: -8px;
+  padding: 8px;
+  border-radius: var(--radius);
+  font: 500 16px/24px var(--font-body);
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.power-bar__home:hover {
+  background: var(--slate-100);
+}
+
+.power-bar__home:focus-visible,
+.power-pill__trigger:focus-visible,
+.power-segmented__item:focus-visible,
+.power-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.power-bar__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 8px;
+  background: var(--muted);
+}
+
+/* Selection pill: site and container count; opens the navigation tree. */
+.power-pill {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  background: var(--accent-muted);
+}
+
+.power-pill__trigger {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: 500 16px/24px var(--font-body);
+  color: var(--accent-foreground);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.power-pill__containers {
+  white-space: pre;
+}
+
+.power--compact .power-pill {
+  gap: 16px;
+  padding: 4px 7px;
+  border-radius: 7px;
+}
+
+.power--compact .power-pill__trigger {
+  gap: 16px;
+  font: 500 14.6px/22px var(--font-ui-alt);
+}
+
+/* Desktop toolbar: joined Filter / Sort / Group / Display buttons. */
+.power-segmented {
+  display: flex;
+  align-items: center;
+}
+
+.power-segmented__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: -1px;
+  padding: 7px 12px;
+  border: 1px solid var(--input);
+  background: var(--background);
+  font: 500 14px/17px var(--font-ui-alt);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+}
+
+.power-segmented__item span {
+  width: 56px;
+}
+
+.power-segmented__item--wide span {
+  width: 80px;
+}
+
+.power-segmented__item:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.power-segmented__item:last-child {
+  margin-right: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.power-segmented__item:hover,
+.power-button:hover {
+  background: var(--muted);
+}
+
+.power-segmented__item[aria-pressed='true'] {
+  background: var(--accent-muted);
+}
+
+/* Compact toolbar buttons */
+.power-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.power-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 500 14px/17px var(--font-ui-alt);
+  color: var(--foreground);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Body */
+.power__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.power__column {
+  position: sticky;
+  top: var(--bar-height);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 325px;
+  height: calc(100vh - var(--bar-height));
+}
+
+.power__column .params {
+  flex: 1;
+  border-top: 0;
+}
+
+.power__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.power__popover {
+  position: absolute;
+  top: 8px;
+  left: calc(var(--brand-width) + 8px);
+  z-index: 30;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+
+.power--compact .power__popover {
+  top: 10px;
+}

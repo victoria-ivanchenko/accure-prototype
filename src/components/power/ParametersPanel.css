@@ -1,0 +1,167 @@
+.params {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 325px;
+  min-height: 0;
+  border: 1px solid var(--input);
+  background: var(--background);
+}
+
+.params__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--input);
+  background: var(--muted);
+}
+
+.params__title {
+  margin: 0;
+  font: 500 16px/24px var(--font-body);
+  color: #000;
+}
+
+.params__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.params__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 11px;
+}
+
+.params__group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.params__group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--slate-100);
+  font: inherit;
+  text-align: left;
+}
+
+button.params__group-head {
+  cursor: pointer;
+}
+
+.params__group--open .params__group-head {
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.params__group-head:focus-visible,
+.params__row-toggle:focus-visible,
+.params__chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.params__group-name {
+  font: 500 16px/24px var(--font-body);
+  color: #14161a;
+}
+
+.params__group-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.params__group-count {
+  font: 400 14px/20px var(--font-body);
+  color: #777;
+}
+
+.params__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.params__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 11px;
+  background: var(--background);
+}
+
+.params__row.is-striped {
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+}
+
+.params__row--child {
+  padding-left: 51px;
+}
+
+.params__row-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.params__row-label {
+  font: 400 14px/20px var(--font-body);
+  color: #000;
+  white-space: nowrap;
+}
+
+/* Voltage wraps onto two lines in the design. */
+.params__row-label--wrap {
+  width: 64px;
+  white-space: normal;
+}
+
+.is-collapsed {
+  transform: rotate(-90deg);
+}
+
+.params__chips {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.params__chip {
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgb(107 114 128 / 0.4);
+  border-radius: 4px;
+  background: rgb(241 242 244 / 0.2);
+  font: 400 12px/18px var(--font-body);
+  color: #000;
+  cursor: pointer;
+}
+
+.params__chip[aria-pressed='true'] {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
