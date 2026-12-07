@@ -79,6 +79,11 @@ button {
   --red-200: #fecaca;
 }
 
+/* Event Logs tokens (ACCURE x SMA). */
+:root {
+  --slate-700: #334155;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -21,6 +21,10 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - one table per plant with done checkboxes, priority and state tags; click a header to sort
   - **+** next to a plant adds a ticket and opens it
   - click a ticket to open Ticket Details: status, priority, due date, assignee, fix category and hours update the row; **Create SMA Service Ticket** sets the type and assignee
+- **Event Logs** (`#/events`, Figma node `14051:8247`; open it from **Event Logs** in the sidebar):
+  - **Filter** opens the Battery / PCS / Other dropdown (PCS is on at start, as in the design); **Export CSV** downloads the filtered events
+  - click a header to sort; choose 10, 25 or 50 rows per page and move between pages
+  - click an event to open its details on the right, with **Create Ticket**
 
 ## Run
 

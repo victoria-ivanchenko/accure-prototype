@@ -4,8 +4,9 @@ import { DashboardPage } from './pages/DashboardPage';
 import { PowerPage } from './pages/PowerPage';
 import { AlertsPage } from './pages/AlertsPage';
 import { TicketsPage } from './pages/TicketsPage';
+import { EventLogsPage } from './pages/EventLogsPage';
 
-type Route = 'login' | 'dashboard' | 'power' | 'alerts' | 'tickets';
+type Route = 'login' | 'dashboard' | 'power' | 'alerts' | 'tickets' | 'events';
 
 const currentRoute = (): Route => {
   const hash = window.location.hash;
@@ -13,10 +14,11 @@ const currentRoute = (): Route => {
   if (hash.startsWith('#/power')) return 'power';
   if (hash.startsWith('#/alerts')) return 'alerts';
   if (hash.startsWith('#/tickets')) return 'tickets';
+  if (hash.startsWith('#/events')) return 'events';
   return 'login';
 };
 
-/** Minimal hash routing: #/ login, #/dashboard portfolio overview, #/power the Power screen, #/alerts the Alerts screen, #/tickets the Tickets screen. */
+/** Minimal hash routing: #/ login, #/dashboard portfolio overview, #/power the Power screen, #/alerts the Alerts screen, #/tickets the Tickets screen, #/events the Event Logs screen. */
 export function App() {
   const [route, setRoute] = useState(currentRoute);
 
@@ -30,5 +32,6 @@ export function App() {
   if (route === 'power') return <PowerPage />;
   if (route === 'alerts') return <AlertsPage />;
   if (route === 'tickets') return <TicketsPage />;
+  if (route === 'events') return <EventLogsPage />;
   return <LoginPage />;
 }

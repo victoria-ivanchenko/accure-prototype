@@ -21,7 +21,7 @@ const groups: NavGroup[] = [
     items: [
       { label: 'Alerts', icon: 'nav-alerts.svg', href: '#/alerts' },
       { label: 'Tickets', icon: 'nav-tickets.svg', href: '#/tickets' },
-      { label: 'Event Logs', icon: 'nav-event-logs.svg' },
+      { label: 'Event Logs', icon: 'nav-event-logs.svg', href: '#/events' },
       { label: 'Documents', icon: 'nav-documents.svg' },
     ],
   },

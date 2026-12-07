@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { powerIcon } from './power/icons';
 import { alertsAsset } from './alerts/icons';
 import './ListTopBar.css';
@@ -9,8 +10,11 @@ const toolbar = [
   { label: 'Display', icon: 'columns.svg' },
 ];
 
-/** Top bar of the Alerts and Tickets screens: page title, Portfolio pill and view toolbar. */
-export function ListTopBar({ title }: { title: string }) {
+/**
+ * Top bar of the Alerts, Tickets and Event Logs screens: page title, Portfolio pill and,
+ * on the right, the Filter / Sort / Group / Display toolbar unless `actions` replaces it.
+ */
+export function ListTopBar({ title, actions }: { title: string; actions?: ReactNode }) {
   return (
     <header className="list-bar">
       <div className="list-bar__brand">
@@ -27,14 +31,16 @@ export function ListTopBar({ title }: { title: string }) {
           <img src={alertsAsset('chevron-down.svg')} alt="" width={20} height={20} />
         </button>
 
-        <div className="list-toolbar" role="group" aria-label="View options">
-          {toolbar.map((item) => (
-            <button key={item.label} type="button" className="list-toolbar__item">
-              <img src={alertsAsset(item.icon)} alt="" width={16} height={16} />
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
+        {actions ?? (
+          <div className="list-toolbar" role="group" aria-label="View options">
+            {toolbar.map((item) => (
+              <button key={item.label} type="button" className="list-toolbar__item">
+                <img src={alertsAsset(item.icon)} alt="" width={16} height={16} />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   );
