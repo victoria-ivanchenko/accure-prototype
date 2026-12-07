@@ -6,8 +6,9 @@ import { AlertsPage } from './pages/AlertsPage';
 import { TicketsPage } from './pages/TicketsPage';
 import { EventLogsPage } from './pages/EventLogsPage';
 import { DocumentsPage } from './pages/DocumentsPage';
+import { InverterPage } from './pages/InverterPage';
 
-type Route = 'login' | 'dashboard' | 'power' | 'alerts' | 'tickets' | 'events' | 'documents';
+type Route = 'login' | 'dashboard' | 'power' | 'alerts' | 'tickets' | 'events' | 'documents' | 'inverter';
 
 const currentRoute = (): Route => {
   const hash = window.location.hash;
@@ -17,10 +18,11 @@ const currentRoute = (): Route => {
   if (hash.startsWith('#/tickets')) return 'tickets';
   if (hash.startsWith('#/events')) return 'events';
   if (hash.startsWith('#/documents')) return 'documents';
+  if (hash.startsWith('#/inverter')) return 'inverter';
   return 'login';
 };
 
-/** Minimal hash routing: #/ login, #/dashboard portfolio overview, #/power the Power screen, #/alerts the Alerts screen, #/tickets the Tickets screen, #/events the Event Logs screen, #/documents the Documents screen. */
+/** Minimal hash routing: #/ login, #/dashboard portfolio overview, #/power the Power screen, #/alerts the Alerts screen, #/tickets the Tickets screen, #/events the Event Logs screen, #/documents the Documents screen, #/inverter Inverter Analytics. */
 export function App() {
   const [route, setRoute] = useState(currentRoute);
 
@@ -36,5 +38,6 @@ export function App() {
   if (route === 'tickets') return <TicketsPage />;
   if (route === 'events') return <EventLogsPage />;
   if (route === 'documents') return <DocumentsPage />;
+  if (route === 'inverter') return <InverterPage />;
   return <LoginPage />;
 }

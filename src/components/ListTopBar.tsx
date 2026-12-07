@@ -11,10 +11,10 @@ const toolbar = [
 ];
 
 /**
- * Top bar of the Alerts, Tickets and Event Logs screens: page title, Portfolio pill and,
+ * Top bar of the list and analytics screens: page title, Portfolio pill (unless `pill` replaces it) and,
  * on the right, the Filter / Sort / Group / Display toolbar unless `actions` replaces it.
  */
-export function ListTopBar({ title, actions }: { title: string; actions?: ReactNode }) {
+export function ListTopBar({ title, pill, actions }: { title: string; pill?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="list-bar">
       <div className="list-bar__brand">
@@ -25,11 +25,13 @@ export function ListTopBar({ title, actions }: { title: string; actions?: ReactN
       </div>
 
       <div className="list-bar__main">
-        <button type="button" className="list-pill">
-          <img src={powerIcon('map-pin')} alt="" width={24} height={24} />
-          <span>Portfolio</span>
-          <img src={alertsAsset('chevron-down.svg')} alt="" width={20} height={20} />
-        </button>
+        {pill ?? (
+          <button type="button" className="list-pill">
+            <img src={powerIcon('map-pin')} alt="" width={24} height={24} />
+            <span>Portfolio</span>
+            <img src={alertsAsset('chevron-down.svg')} alt="" width={20} height={20} />
+          </button>
+        )}
 
         {actions ?? (
           <div className="list-toolbar" role="group" aria-label="View options">

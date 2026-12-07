@@ -103,3 +103,14 @@ button {
   --sky-200: #bae6fd;
   --field-border: #f1f2f4;
 }
+
+/* Inverter Analytics tokens (ACCURE x SMA). */
+:root {
+  --sky-300: #7dd3fc;
+  --sky-600: #0284c7;
+  --cyan-50: #ecfeff;
+  --gray-400: #9ca3af;
+  --neutral-200: #e5e5e5;
+  --chart-grid: #f0f0f0;
+  --chart-label: #6a7282;
+}

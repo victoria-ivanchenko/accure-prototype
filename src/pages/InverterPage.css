@@ -1,0 +1,351 @@
+.inverter {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+/* Top bar: date range select styled as the design's button. */
+.inverter__date {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inverter__date img {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+
+.inverter__date select {
+  height: 33px;
+  padding: 6px 12px 6px 32px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  font: 500 14px/20px var(--font-body);
+  color: var(--foreground);
+  appearance: none;
+  cursor: pointer;
+}
+
+.inverter__date select:hover {
+  background: var(--accent-muted);
+}
+
+.inverter-picker {
+  position: relative;
+}
+
+.inverter-picker__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 224px;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+
+.inverter-picker__menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: 400 14px/20px var(--font-body);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+}
+
+.inverter-picker__menu button > span:nth-child(2) {
+  flex: 1;
+}
+
+.inverter-picker__menu button:hover {
+  background: var(--muted);
+}
+
+.inverter-picker__menu button.is-checked {
+  background: var(--sky-100);
+}
+
+.inverter-picker__menu button[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.inverter-picker__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* Layout: KPI row, two charts, KPI details. */
+.inverter__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 24px 18px;
+}
+
+.inverter__kpis {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpi-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 140px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-family: var(--font-ui-alt);
+  color: #000;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kpi-tile:hover {
+  border-color: var(--primary);
+}
+
+.kpi-tile.is-selected {
+  border-color: var(--primary);
+  background: var(--cyan-50);
+}
+
+.kpi-tile--highlight {
+  border-color: var(--border);
+  background: var(--primary);
+  color: #fff;
+}
+
+.kpi-tile--highlight.is-selected {
+  background: var(--primary);
+  box-shadow: 0 0 0 2px var(--sky-300);
+}
+
+.kpi-tile__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpi-tile__title {
+  font: 500 14px/14px var(--font-ui-alt);
+  white-space: pre-line;
+}
+
+.kpi-tile--highlight .kpi-tile__title {
+  color: var(--neutral-200);
+}
+
+.kpi-tile__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: 400 12px/18px var(--font-ui-alt);
+  white-space: nowrap;
+}
+
+.kpi-tile__stats b {
+  font-weight: 500;
+}
+
+.kpi-tile--highlight .kpi-tile__stats b {
+  font-weight: 400;
+}
+
+.kpi-tile__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.kpi-tile__value {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  font: 600 24px/32px var(--font-headlines);
+  letter-spacing: -0.144px;
+  white-space: nowrap;
+}
+
+.kpi-tile__value small {
+  font: 500 12px/16px var(--font-ui-alt);
+  letter-spacing: 0;
+}
+
+.kpi-tile__badge {
+  align-self: flex-end;
+  /* The design pins the badge 10px from the right edge and 15px from the bottom. */
+  margin: 0 -7px 5px 0;
+  height: 12px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--gray-400);
+  font: 400 9px/11px var(--font-ui-alt);
+  color: #fff;
+}
+
+.kpi-tile__soon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 400 12px/18px var(--font-body);
+  color: var(--muted);
+}
+
+/* Chart cards: SVG drawn in the design's 688 × 381 frame, scaled to the column. */
+.inverter__charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.chart-card {
+  position: relative;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  font-family: var(--font-ui-alt);
+}
+
+.chart-card__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-card__title {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.chart-card__title h2 {
+  margin: 0;
+  font: 500 16px/24px var(--font-ui-alt);
+  color: #000;
+}
+
+.chart-card__title p {
+  margin: 0;
+  font: 400 12px/18px var(--font-ui-alt);
+  color: var(--chart-label);
+}
+
+.chart-card__tick text {
+  font: 400 12px/18px var(--font-ui-alt);
+  fill: var(--gray-400);
+}
+
+.chart-card__axis {
+  font: 400 12px/18px var(--font-ui-alt);
+  fill: var(--chart-label);
+}
+
+.chart-legend {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chart-legend li {
+  padding: 3px 6px;
+  border-radius: 2px;
+  font: 400 9px/normal var(--font-ui-alt);
+  color: #fff;
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+  font: 400 12px/18px var(--font-ui-alt);
+  color: var(--foreground);
+  pointer-events: none;
+}
+
+.chart-tooltip span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.chart-tooltip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* KPI details */
+.inverter__details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* 15px + the 1px border keeps the 16px inset of Figma's inside stroke. */
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  font-family: var(--font-ui-alt);
+  color: #000;
+}
+
+.inverter__details h2 {
+  margin: 0;
+  font: 500 16px/24px var(--font-ui-alt);
+}
+
+.inverter__details ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inverter__details li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 16px/28px var(--font-ui-alt);
+}
+
+.inverter__details li img {
+  flex-shrink: 0;
+}
+
+.inverter__date select:focus-visible,
+.inverter-picker__menu button:focus-visible,
+.kpi-tile:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

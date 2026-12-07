@@ -30,6 +30,10 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - **Upload a document** opens the same panel: pick or drop a file (up to 100 MB), then upload; the new document goes to the top of the table and leaves the missing list
   - **Sort** picks a column (headers sort too), the search button filters by file name, and hovering a row shows copy link, download and the assistant button
   - click a document to preview it: page and zoom controls on the left, editable details and **Save** on the right; a copied link (`#/documents/<id>`) opens the preview
+- **Inverter Analytics** (`#/inverter`, Figma node `14051:17238`; open it from **Inverter** under Monitoring in the sidebar):
+  - select a KPI tile to chart it in **Trend Analysis** and explain it in **KPI Details**; hover the chart for the values of each day
+  - the inverter pill picks Inverter 01, Inverter 02 or both (tiles show the mean of the selected ones); the date button switches between the last 7, 30 and 90 days
+  - hover a bar segment in **Inverter Online (Latest)** for its hours; `#/inverter/dev` shows the "In Development" frame, where Lifetime Score is **Coming soon**
 
 ## Run
 

@@ -30,7 +30,7 @@ const groups: NavGroup[] = [
     toggle: 'chevron-down.svg',
     gap: 'tight',
     items: [
-      { label: 'Inverter', icon: 'nav-gauge.svg' },
+      { label: 'Inverter', icon: 'nav-gauge.svg', href: '#/inverter' },
       { label: 'Battery', icon: 'nav-zap.svg', badge: true },
     ],
   },
