@@ -181,9 +181,10 @@ export function SiteMapPage() {
                 detailsOpen,
                 childrenShown,
                 selected,
-                onSelect: (id) => {
+                onActivate: (id) => {
                   anchorOn(id);
-                  select(selected === id ? null : id);
+                  select(id);
+                  setDetailsOpen(toggle(detailsOpen, id));
                 },
                 onToggleDetails: (id) => {
                   anchorOn(id);

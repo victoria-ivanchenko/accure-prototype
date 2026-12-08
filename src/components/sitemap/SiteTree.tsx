@@ -10,7 +10,8 @@ type TreeState = {
   /** Nodes whose children are shown. */
   childrenShown: Set<string>;
   selected: string | null;
-  onSelect: (id: string) => void;
+  /** The card was clicked: select it and show or hide its values. */
+  onActivate: (id: string) => void;
   onToggleDetails: (id: string) => void;
   onToggleChildren: (id: string) => void;
   /** Called once the cards are measured and placed. */
@@ -25,7 +26,10 @@ const DASHED = 50;
 const COMPACT_HEIGHT = 84;
 
 const isTop = (node: SiteNode) => node.kind === 'site' || node.kind === 'station';
-const cardWidth = (node: SiteNode, open: boolean) => (open && !isTop(node) ? 180 : 160);
+/** Before a card is measured: 160 wide, 180 when its values show (open cards grow to fit longer values). */
+const defaultWidth = (node: SiteNode, open: boolean) => (open && !isTop(node) ? 180 : 160);
+/** A pointer that moves further than this between press and release was panning, not clicking. */
+const CLICK_SLOP = 4;
 
 type Box = { x: number; y: number; w: number; h: number };
 type Range = [min: number, max: number];
@@ -34,7 +38,8 @@ type Range = [min: number, max: number];
  * Tidy tree layout: rows by depth, and each subtree's outline per depth (its contour) packed against its
  * left sibling's, so deeper rows can sit under neighbours that show no children (as in the design).
  */
-function layoutTree(root: SiteNode, shown: Set<string>, open: Set<string>, heights: Record<string, number>) {
+function layoutTree(root: SiteNode, shown: Set<string>, open: Set<string>, heights: Record<string, number>, widths: Record<string, number>) {
+  const cardWidth = (node: SiteNode, isOpen: boolean) => widths[node.id] ?? defaultWidth(node, isOpen);
   const depthOf = new Map<string, number>();
   const rowHeight: number[] = [];
   const visit = (node: SiteNode, depth: number) => {
@@ -94,7 +99,7 @@ function NodeCard({ node, state }: { node: SiteNode; state: TreeState }) {
     <>
       <div className={`node-card__head${open && !isTop(node) ? ' node-card__head--tight' : ''}`}>
         {node.badge && <span className="node-card__badge">{node.badge}</span>}
-        <button type="button" className="node-card__select" aria-pressed={state.selected === node.id} onClick={() => state.onSelect(node.id)}>
+        <button type="button" className="node-card__select" aria-pressed={state.selected === node.id} aria-expanded={open}>
           {node.name}
           <span className="visually-hidden">, {node.status}</span>
         </button>
@@ -105,7 +110,10 @@ function NodeCard({ node, state }: { node: SiteNode; state: TreeState }) {
             className="node-card__toggle"
             aria-expanded={open}
             aria-label={`${open ? 'Hide' : 'Show'} ${node.name} values`}
-            onClick={() => state.onToggleDetails(node.id)}
+            onClick={(event) => {
+              event.stopPropagation();
+              state.onToggleDetails(node.id);
+            }}
           >
             <img src={sitemapAsset(open ? 'chevron-up.svg' : 'chevron-down.svg')} alt="" width={16} height={16} />
           </button>
@@ -129,7 +137,9 @@ function NodeCard({ node, state }: { node: SiteNode; state: TreeState }) {
 /** The site's units as cards joined by connector lines, with an eye button under each card that has children. */
 export function SiteTree({ root, state }: { root: SiteNode; state: TreeState }) {
   const [heights, setHeights] = useState<Record<string, number>>({});
+  const [widths, setWidths] = useState<Record<string, number>>({});
   const cardsRef = useRef(new Map<string, HTMLDivElement>());
+  const pressRef = useRef<{ x: number; y: number } | null>(null);
 
   const visible = useMemo(() => {
     const list: SiteNode[] = [];
@@ -141,20 +151,27 @@ export function SiteTree({ root, state }: { root: SiteNode; state: TreeState }) 
     return list;
   }, [root, state.childrenShown]);
 
-  const boxes = useMemo(() => layoutTree(root, state.childrenShown, state.detailsOpen, heights), [root, state.childrenShown, state.detailsOpen, heights]);
+  const boxes = useMemo(
+    () => layoutTree(root, state.childrenShown, state.detailsOpen, heights, widths),
+    [root, state.childrenShown, state.detailsOpen, heights, widths],
+  );
 
   // Measure the cards (offsetHeight ignores the zoom transform) and lay out again until the sizes settle.
   useLayoutEffect(() => {
     let changed = false;
-    const next = { ...heights };
+    const nextHeights = { ...heights };
+    const nextWidths = { ...widths };
     cardsRef.current.forEach((el, id) => {
-      if (next[id] !== el.offsetHeight) {
-        next[id] = el.offsetHeight;
+      if (nextHeights[id] !== el.offsetHeight || nextWidths[id] !== el.offsetWidth) {
+        nextHeights[id] = el.offsetHeight;
+        nextWidths[id] = el.offsetWidth;
         changed = true;
       }
     });
-    if (changed) setHeights(next);
-    else state.onLayout();
+    if (changed) {
+      setHeights(nextHeights);
+      setWidths(nextWidths);
+    } else state.onLayout();
   });
 
   const lines: React.ReactNode[] = [];
@@ -210,6 +227,14 @@ export function SiteTree({ root, state }: { root: SiteNode; state: TreeState }) 
                 className={classes}
                 data-node={node.id}
                 style={{ left: box.x - box.w / 2, top: box.y }}
+                onPointerDown={(e) => (pressRef.current = { x: e.clientX, y: e.clientY })}
+                onClick={(e) => {
+                  const press = pressRef.current;
+                  pressRef.current = null;
+                  // Keyboard clicks have no press; a press that moved was a pan.
+                  if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > CLICK_SLOP) return;
+                  state.onActivate(node.id);
+                }}
               >
                 <NodeCard node={node} state={state} />
               </div>

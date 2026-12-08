@@ -188,11 +188,18 @@
   background: var(--muted);
   font-family: var(--font-body);
   color: var(--foreground);
-  cursor: default;
+  cursor: pointer;
+}
+
+/* Open cards grow to fit their values (the layout measures them). */
+.node-card.is-open {
+  width: max-content;
+  min-width: 160px;
+  max-width: 280px;
 }
 
 .node-card.is-wide {
-  width: 180px;
+  min-width: 180px;
 }
 
 .node-card--warning {
