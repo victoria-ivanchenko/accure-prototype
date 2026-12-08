@@ -10,7 +10,8 @@ type NavigationPanelProps = {
   short: boolean;
   selected: Set<string>;
   onSelectedChange: (next: Set<string>) => void;
-  onTogglePin: () => void;
+  /** Leave out where there is no column to dock the tree in: the pin button is then hidden. */
+  onTogglePin?: () => void;
   onClose: () => void;
 };
 
@@ -72,6 +73,7 @@ export function NavigationPanel({ pinned, short, selected, onSelectedChange, onT
       <header className="nav-panel__header">
         <h2 className="nav-panel__title">Navigation</h2>
         <div className="nav-panel__actions">
+{onTogglePin && (
           <button
             type="button"
             className="power-icon-button nav-panel__pin"
@@ -81,6 +83,7 @@ export function NavigationPanel({ pinned, short, selected, onSelectedChange, onT
           >
             <img src={powerIcon(pinned ? 'pin-filled' : 'pin')} alt="" width={16} height={16} />
           </button>
+          )}
           <button type="button" className="power-icon-button" onClick={onClose} aria-label="Close navigation">
             <img src={powerIcon('x')} alt="" width={20} height={20} />
           </button>

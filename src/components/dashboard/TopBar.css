@@ -55,6 +55,28 @@
   cursor: pointer;
 }
 
+.topbar__plant:hover {
+  background: var(--sky-200, #bae6fd);
+}
+
+.topbar__plant img.is-flipped {
+  transform: rotate(180deg);
+}
+
+.topbar__plant-wrap {
+  position: relative;
+}
+
+/* Navigation popover, 8px under the top bar as on the Data Explorer. */
+.topbar__nav-popover {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  z-index: 30;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+
 .topbar__actions {
   display: flex;
   gap: 8px;
