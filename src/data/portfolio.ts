@@ -122,9 +122,10 @@ export const performanceMetrics: { label: string; value: string }[] = [
   { label: 'Throughput in (Today)', value: '56.2 MWh' },
   { label: 'Throughput out (Today)', value: '56.2 MWh' },
   { label: 'Data Reception Rate (Today)', value: '98.5%' },
-  { label: 'Available energy', value: '-' },
-  { label: 'State of charge (SoC)', value: '-' },
-  { label: 'Regainable energy', value: '-' },
+  // Battery figures agree: 412.6 of 606.7 MWh stored is 68 % SoC, leaving 194.1 MWh to recharge.
+  { label: 'Available energy', value: '412.6 MWh' },
+  { label: 'State of charge (SoC)', value: '68%' },
+  { label: 'Regainable energy', value: '194.1 MWh' },
   { label: 'Ambient Temperature', value: '25.3  °C' },
   { label: 'Solar irradiance', value: '2057 W/m2' },
 ];
