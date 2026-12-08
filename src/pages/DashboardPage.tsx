@@ -16,7 +16,7 @@ type Dialog = 'none' | 'export' | 'device';
 export function DashboardPage() {
   const sidebarOpen = useNavOpen();
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
-  const [banner, setBanner] = useState<string | null>('Update the firmware to ...');
+  const [banner, setBanner] = useState<string | null>(null);
   const [notifications, setNotifications] = useState(initialNotifications);
   const [centerOpen, setCenterOpen] = useState(false);
   const [dialog, setDialog] = useState<Dialog>('none');
