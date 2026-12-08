@@ -24,10 +24,10 @@ function StatusIcon({ status }: { status: Status }) {
   return <img src={powerIcon(statusIcon[status].src)} alt={statusIcon[status].label} width={14} height={14} />;
 }
 
-/** Tri-state for a group of ids: all, some or none selected. */
+/** A group's box is ticked only when every id in it is selected; there is no mixed state. */
 function stateOf(ids: string[], selected: Set<string>) {
   const count = ids.filter((id) => selected.has(id)).length;
-  return { checked: count > 0 && count === ids.length, indeterminate: count > 0 && count < ids.length };
+  return { checked: count > 0 && count === ids.length };
 }
 
 export function NavigationPanel({ pinned, short, selected, onSelectedChange, onTogglePin, onClose }: NavigationPanelProps) {
@@ -112,7 +112,6 @@ export function NavigationPanel({ pinned, short, selected, onSelectedChange, onT
             <span className="nav-tree__label">Select All</span>
             <Checkbox
               checked={all.checked}
-              indeterminate={all.indeterminate}
               onChange={(on) => setMany(allIds, on)}
               label="Select all containers"
             />
@@ -143,7 +142,6 @@ export function NavigationPanel({ pinned, short, selected, onSelectedChange, onT
                     </div>
                     <Checkbox
                       checked={state.checked}
-                      indeterminate={state.indeterminate}
                       onChange={(on) => setMany(ids, on)}
                       label={`Select all containers in ${site.name}`}
                     />

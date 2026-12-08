@@ -66,10 +66,9 @@
   cursor: pointer;
 }
 
-.power-checkbox:checked,
-.power-checkbox:indeterminate {
-  border-color: #000;
-  background: #000;
+.power-checkbox:checked {
+  border-color: var(--primary);
+  background: var(--primary);
 }
 
 .power-checkbox:checked::before {
@@ -80,13 +79,6 @@
   border-bottom: 1.5px solid #fff;
   border-left: 1.5px solid #fff;
   transform: rotate(-45deg);
-}
-
-.power-checkbox:indeterminate::before {
-  content: '';
-  width: 8px;
-  height: 1.5px;
-  background: #fff;
 }
 
 /* Navigation panel: a popover under the selection pill, or pinned to the left. */
