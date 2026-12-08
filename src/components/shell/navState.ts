@@ -5,14 +5,26 @@ import { useSyncExternalStore } from 'react';
 const KEY = 'accure.navOpen';
 const listeners = new Set<() => void>();
 
-const stored = sessionStorage.getItem(KEY);
+// Storage can be unavailable (private mode, sandboxed frames): then the state lasts until reload.
+const read = () => {
+  try {
+    return sessionStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+};
+const stored = read();
 // First visit: open on the Portfolio Overview (as in its design), closed elsewhere.
 let open = stored === null ? window.location.hash.startsWith('#/dashboard') : stored === 'true';
 
 export function setNavOpen(next: boolean) {
   if (next === open) return;
   open = next;
-  sessionStorage.setItem(KEY, String(next));
+  try {
+    sessionStorage.setItem(KEY, String(next));
+  } catch {
+    // Not persisted; the open state still holds across screens.
+  }
   listeners.forEach((listener) => listener());
 }
 
