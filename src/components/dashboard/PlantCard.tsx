@@ -35,9 +35,18 @@ export function PlantCard({ plant, expanded, onToggle, onOpenDevice }: PlantCard
   const summary = expanded ? expandedSummary : collapsedSummary;
   const detailsId = `${plant.id}-details`;
 
+  const onRowClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement;
+    // Leave clicks on the row's own controls and its popover to them, and don't toggle after selecting text.
+    if (target.closest('button, a, input, .units-popover')) return;
+    if (window.getSelection()?.toString()) return;
+    onToggle();
+  };
+
   return (
     <section className={`plant${expanded ? ' is-expanded' : ''}`} aria-label={plant.name}>
-      <div className="plant__row">
+      {/* The whole row opens and closes the plant; the toggle button stays for keyboard and screen reader users. */}
+      <div className="plant__row" onClick={onRowClick}>
         <div className="plant__header">
           <div className="plant__label">
             <img src={asset(ledAsset[plant.led])} alt="" width={32} height={8} />

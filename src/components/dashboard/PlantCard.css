@@ -24,6 +24,12 @@
   align-items: center;
   min-height: 103px;
   padding: 22px 0 22px 23px;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.plant:not(.is-expanded) .plant__row:hover {
+  background: var(--muted);
 }
 
 .plant__header {
