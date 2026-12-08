@@ -40,7 +40,6 @@
 }
 
 .params__group {
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
 
@@ -73,8 +72,8 @@ button.params__group-head {
 }
 
 .params__group-name {
-  font: 500 16px/24px var(--font-body);
-  color: #14161a;
+  font: 500 14px/20px var(--font-body);
+  color: var(--foreground);
 }
 
 .params__group-meta {
@@ -85,7 +84,7 @@ button.params__group-head {
 
 .params__group-count {
   font: 400 14px/20px var(--font-body);
-  color: #777;
+  color: var(--muted-foreground);
 }
 
 .params__rows {
@@ -95,12 +94,36 @@ button.params__group-head {
 }
 
 .params__row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 44px;
-  padding: 0 11px;
+  padding: 0 12px;
   background: var(--background);
+}
+
+/* A unit with no free axis (Data Explorer "Row / Site Power (MW) — blocked"). */
+.params__row.is-blocked {
+  opacity: 0.55;
+}
+
+.params__row.is-blocked .params__chip {
+  cursor: not-allowed;
+}
+
+/* Line style of a plotted statistic, left of its label. */
+.params__line-style {
+  position: absolute;
+  top: 18px;
+  left: 30px;
+}
+
+.params__row-note {
+  margin-left: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--slate-600, #475569);
 }
 
 .params__row.is-striped {
@@ -109,7 +132,7 @@ button.params__group-head {
 }
 
 .params__row--child {
-  padding-left: 51px;
+  padding-left: 52px;
 }
 
 .params__row-toggle {
@@ -143,7 +166,7 @@ button.params__group-head {
 .params__chips {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
 }
 
 .params__chip {
@@ -152,9 +175,9 @@ button.params__group-head {
   width: 24px;
   height: 24px;
   padding: 0;
-  border: 1px solid rgb(107 114 128 / 0.4);
+  border: 1px solid var(--slate-200, #e2e8f0);
   border-radius: 4px;
-  background: rgb(241 242 244 / 0.2);
+  background: var(--background);
   font: 400 12px/18px var(--font-body);
   color: #000;
   cursor: pointer;

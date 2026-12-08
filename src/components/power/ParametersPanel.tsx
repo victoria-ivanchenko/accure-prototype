@@ -1,32 +1,55 @@
 import { useState } from 'react';
-import { channels, electricianRows, otherParameterGroups, type Channel, type ParameterRow } from '../../data/power';
+import { channels, isBlocked, otherParameterGroups, type Channel, type ParameterRow } from '../../data/power';
+import { explorerAsset } from '../explorer/icons';
 import { powerIcon } from './icons';
 import './ParametersPanel.css';
 
-type ParametersPanelProps = { onClose: () => void };
+type ParametersPanelProps = {
+  rows: ParameterRow[];
+  onRowsChange: (rows: ParameterRow[]) => void;
+  /** A blocked row was clicked: its unit has no free axis. */
+  onBlocked: (row: ParameterRow) => void;
+  onClose: () => void;
+};
 
-export function ParametersPanel({ onClose }: ParametersPanelProps) {
-  const [rows, setRows] = useState<ParameterRow[]>(electricianRows);
+const sortChannels = (list: Channel[]) => [...list].sort((a, b) => a - b);
+
+/** The Parameters panel: pick parameters and systems (1, 2, 3, All) to plot. */
+export function ParametersPanel({ rows, onRowsChange, onBlocked, onClose }: ParametersPanelProps) {
   const [query, setQuery] = useState('');
   const [groupOpen, setGroupOpen] = useState(true);
   const [voltageOpen, setVoltageOpen] = useState(true);
 
-  const selectedCount = rows.reduce((sum, row) => sum + row.selected.length, 0);
+  const children = rows.filter((r) => r.level === 'child');
+  const plotted = rows.filter((r) => r.level !== 'parent');
+  const selectedCount = plotted.reduce((sum, row) => sum + row.selected.length, 0);
+  const totalCount = plotted.length * channels.length;
 
-  const setSelected = (id: string, selected: Channel[]) =>
-    setRows((prev) => prev.map((row) => (row.id === id ? { ...row, selected } : row)));
+  const update = (ids: string[], change: (row: ParameterRow) => Channel[]) =>
+    onRowsChange(rows.map((row) => (ids.includes(row.id) ? { ...row, selected: sortChannels(change(row)) } : row)));
 
-  const toggleChannel = (row: ParameterRow, channel: Channel) =>
-    setSelected(
-      row.id,
-      row.selected.includes(channel) ? row.selected.filter((c) => c !== channel) : [...row.selected, channel].sort(),
-    );
+  // The Voltage row's chips act on all its statistics.
+  const selectedOf = (row: ParameterRow) =>
+    row.level === 'parent' ? channels.filter((c) => children.every((child) => child.selected.includes(c))) : row.selected;
+  const targets = (row: ParameterRow) => (row.level === 'parent' ? children.map((c) => c.id) : [row.id]);
+
+  const toggleChannel = (row: ParameterRow, channel: Channel) => {
+    if (isBlocked(row, rows)) return onBlocked(row);
+    const on = selectedOf(row).includes(channel);
+    update(targets(row), (r) => (on ? r.selected.filter((c) => c !== channel) : [...new Set([...r.selected, channel])]));
+  };
+
+  const toggleAll = (row: ParameterRow) => {
+    if (isBlocked(row, rows)) return onBlocked(row);
+    const all = selectedOf(row).length === channels.length;
+    update(targets(row), () => (all ? [] : [...channels]));
+  };
 
   const q = query.trim().toLowerCase();
   const matches = (row: ParameterRow) => !q || row.label.toLowerCase().includes(q);
   const visibleRows = rows.filter((row) => {
     if (row.level === 'child') return voltageOpen && (matches(row) || (q !== '' && 'voltage (v)'.includes(q)));
-    if (row.level === 'parent') return matches(row) || rows.some((r) => r.level === 'child' && matches(r));
+    if (row.level === 'parent') return matches(row) || children.some(matches);
     return matches(row);
   });
   const visibleGroups = otherParameterGroups.filter((g) => !q || g.name.toLowerCase().includes(q));
@@ -34,7 +57,9 @@ export function ParametersPanel({ onClose }: ParametersPanelProps) {
   return (
     <section className="params" aria-labelledby="params-title">
       <header className="params__header">
-        <h2 className="params__title" id="params-title">Parameters ({selectedCount})</h2>
+        <h2 className="params__title" id="params-title">
+          Parameters ({selectedCount})
+        </h2>
         <button type="button" className="power-icon-button" onClick={onClose} aria-label="Close parameters">
           <img src={powerIcon('x')} alt="" width={20} height={20} />
         </button>
@@ -62,52 +87,71 @@ export function ParametersPanel({ onClose }: ParametersPanelProps) {
             >
               <span className="params__group-name">Electrician</span>
               <span className="params__group-meta">
-                <span className="params__group-count">2/15</span>
+                <span className="params__group-count">
+                  {selectedCount}/{totalCount}
+                </span>
                 <img className={groupOpen ? undefined : 'is-collapsed'} src={powerIcon('param-chevron')} alt="" width={20} height={20} />
               </span>
             </button>
 
             {groupOpen && (
               <ul className="params__rows" id="params-electrician">
-                {visibleRows.map((row, index) => (
-                  <li key={row.id} className={`params__row params__row--${row.level}${index % 2 ? ' is-striped' : ''}`}>
-                    {row.level === 'parent' ? (
-                      <button
-                        type="button"
-                        className="params__row-toggle"
-                        onClick={() => setVoltageOpen((open) => !open)}
-                        aria-expanded={voltageOpen}
-                      >
-                        <img className={voltageOpen ? undefined : 'is-collapsed'} src={powerIcon('param-chevron')} alt="" width={20} height={20} />
-                        <span className="params__row-label params__row-label--wrap">{row.label}</span>
-                      </button>
-                    ) : (
-                      <span className="params__row-label">{row.label}</span>
-                    )}
-                    <div className="params__chips" role="group" aria-label={`${row.label} channels`}>
-                      {channels.map((channel) => (
+                {visibleRows.map((row, index) => {
+                  const blocked = isBlocked(row, rows);
+                  const selected = selectedOf(row);
+                  return (
+                    <li
+                      key={row.id}
+                      className={`params__row params__row--${row.level}${index % 2 ? ' is-striped' : ''}${blocked ? ' is-blocked' : ''}`}
+                      title={blocked ? 'No free axis: deselect a parameter with another unit first' : undefined}
+                    >
+                      {row.id === 'minimum' && selected.length > 0 && (
+                        <img className="params__line-style" src={explorerAsset('dashed-marker.svg')} alt="Dashed line" width={14} height={8} />
+                      )}
+                      {row.level === 'parent' ? (
                         <button
-                          key={channel}
+                          type="button"
+                          className="params__row-toggle"
+                          onClick={() => setVoltageOpen((open) => !open)}
+                          aria-expanded={voltageOpen}
+                        >
+                          <img className={voltageOpen ? undefined : 'is-collapsed'} src={powerIcon('param-chevron')} alt="" width={20} height={20} />
+                          <span className="params__row-label">{row.label}</span>
+                        </button>
+                      ) : (
+                        <span className="params__row-label">
+                          {row.label}
+                          {row.note && <span className="params__row-note">{row.note}</span>}
+                        </span>
+                      )}
+                      <div className="params__chips" role="group" aria-label={`${row.label} systems`}>
+                        {channels.map((channel) => (
+                          <button
+                            key={channel}
+                            type="button"
+                            className="params__chip"
+                            aria-pressed={selected.includes(channel)}
+                            aria-disabled={blocked || undefined}
+                            aria-label={`${row.label}, system ${channel}`}
+                            onClick={() => toggleChannel(row, channel)}
+                          >
+                            {channel}
+                          </button>
+                        ))}
+                        <button
                           type="button"
                           className="params__chip"
-                          aria-pressed={row.selected.includes(channel)}
-                          onClick={() => toggleChannel(row, channel)}
+                          aria-pressed={selected.length === channels.length}
+                          aria-disabled={blocked || undefined}
+                          aria-label={`${row.label}, all systems`}
+                          onClick={() => toggleAll(row)}
                         >
-                          {channel}
+                          All
                         </button>
-                      ))}
-                      <button
-                        type="button"
-                        className="params__chip"
-                        aria-pressed={row.selected.length === channels.length}
-                        aria-label={`All ${row.label} channels`}
-                        onClick={() => setSelected(row.id, row.selected.length === channels.length ? [] : [...channels])}
-                      >
-                        All
-                      </button>
-                    </div>
-                  </li>
-                ))}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>

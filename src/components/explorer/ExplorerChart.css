@@ -1,0 +1,233 @@
+/* Data Explorer "Plot 1" card (Figma section "Data Explorer"). */
+.explorer-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.explorer-chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 32px;
+}
+
+.explorer-chart__head h2 {
+  margin: 0;
+  font: 500 16px/19px var(--font-ui-alt);
+  color: #020617;
+}
+
+.explorer-chart__types {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.explorer-chart__types button {
+  display: flex;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: #f1f2f4;
+  cursor: pointer;
+}
+
+.explorer-chart__types button:hover {
+  background: var(--slate-200, #e2e8f0);
+}
+
+.explorer-chart__types button[aria-pressed='true'] {
+  background: var(--sky-100);
+}
+
+/* The design's line icon is white on the selected button; the others are dark on grey. */
+.explorer-chart__types button[aria-pressed='false'] img[src*='chart-line'] {
+  filter: brightness(0.3);
+}
+
+.explorer-chart__types button:focus-visible,
+.explorer-chart__plot svg:focus-visible,
+.explorer-chart__legend button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* "Alert / No free axis" */
+.explorer-chart__alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-sm);
+  background: #fef2f2;
+  font: 400 14px/20px var(--font-ui-alt);
+  color: var(--destructive);
+}
+
+.explorer-chart__alert strong {
+  margin-right: -6px;
+  font-weight: 600;
+}
+
+.explorer-chart__plot {
+  position: relative;
+  min-width: 0;
+  height: 300px;
+}
+
+.explorer-chart__plot svg {
+  display: block;
+  border-radius: 2px;
+}
+
+.explorer-chart__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  font: 400 14px/20px var(--font-ui-alt);
+  color: var(--muted-foreground);
+}
+
+.explorer-chart__grid line {
+  stroke: #ccc;
+  stroke-dasharray: 3 3;
+}
+
+.explorer-chart__axis-line {
+  stroke: #cbd5e1;
+}
+
+.explorer-chart__axis text,
+.explorer-chart__dates text {
+  font: 400 16px Inter, var(--font-ui-alt), sans-serif;
+  fill: #666;
+}
+
+.explorer-chart__axis .explorer-chart__axis-title {
+  font-size: 16px;
+}
+
+.explorer-chart__axis,
+.explorer-chart__series {
+  transition: opacity 120ms ease;
+}
+
+.explorer-chart__axis.is-dim {
+  opacity: 0.35;
+}
+
+.explorer-chart__series.is-dim {
+  opacity: 0.22;
+}
+
+.explorer-chart__marker line {
+  stroke: var(--accent-foreground);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.6;
+}
+
+.explorer-chart__cursor line {
+  stroke: #94a3b8;
+  stroke-width: 1;
+}
+
+.explorer-chart__tooltip {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+  font: 400 12px/16px var(--font-ui-alt);
+  color: #374151;
+  pointer-events: none;
+}
+
+.explorer-chart__tooltip strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.explorer-chart__tooltip span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.explorer-chart__tooltip span.is-dim {
+  opacity: 0.45;
+}
+
+.explorer-chart__tooltip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.explorer-chart__tooltip b {
+  margin-left: auto;
+  padding-left: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* Legend: right-aligned, wraps under the chart. */
+.explorer-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 6px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.explorer-chart__legend button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: 400 14px/17px var(--font-ui-alt);
+  color: #374151;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* "Legend / … — hovered" */
+.explorer-chart__legend button.is-focused {
+  background: var(--input);
+  color: var(--foreground);
+}
+
+.explorer-chart__legend button.is-dim {
+  opacity: 0.45;
+}
+
+.explorer-chart__legend button.is-hidden {
+  opacity: 0.45;
+  text-decoration: line-through;
+}

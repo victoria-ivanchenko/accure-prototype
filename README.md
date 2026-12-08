@@ -9,10 +9,13 @@ Coded prototype of the ACCURE x SMA screens, built with Vite, React and TypeScri
   - plant list that expands into performance metrics and a station table, with battery enclosures under each station
   - "Units reporting" popover, "Open in" row menu, notification banner and notification centre
   - device details and Export Report modals, collapsible sidebar
-- **Power** (`#/power`, Figma node `6836:13658`; open it from **Data Explorer** in the sidebar):
+- **Data Explorer** (`#/power`, Figma nodes `6836:13658` and `14077:53735`; open it from **Data Explorer** in the sidebar):
   - the site / container pill opens a navigation tree with search, Select All and per-site checkboxes
   - pin the tree to keep it docked on the left; **Display 10/10** (or **Show filters** below 1280px) opens the Parameters panel
-  - parameter rows toggle channels 1, 2, 3 or All, and the panel title counts the selected channels
+  - parameter rows toggle systems 1, 2, 3 or All, and the panel title counts the selected parameters
+  - the chart plots the selected parameters with one y-axis per unit, up to three; a fourth unit is blocked with a "No free axis" alert
+  - line, scatter and bar views; hover or use the arrow keys for values; hover a legend entry to highlight it, click to hide it
+  - the tab on the right edge opens the Context Module: CSV, PDF and JPG downloads, similar alerts, system logs and related tasks
 - **Alerts** (`#/alerts`, Figma node `14039:40289`; open it from **Alerts** in the sidebar):
   - one table per site; System ID, device and Status stay pinned while the other columns scroll sideways
   - click a header to sort (descending, ascending, off); drag a header, or focus its handle and use the arrow keys, to reorder columns
