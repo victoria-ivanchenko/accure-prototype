@@ -23,16 +23,33 @@ type HeatMapGridProps = {
   weeks: number[];
   /** Column of the top bar date, outlined; -1 when outside the timeline. */
   markedColumn: number;
+  /** A cell was clicked (or Enter pressed): open that unit in the Systems list. */
+  onSelectUnit: (row: number) => void;
 };
 
-/** The units × weeks grid. Click a cell, or move with the arrow keys and press Enter, to see the unit's details. */
-export function HeatMapGrid({ rows, weeks, markedColumn }: HeatMapGridProps) {
+// Hover intent: open after a short pause, close a little after the pointer leaves the grid and the card.
+const OPEN_DELAY = 120;
+const CLOSE_DELAY = 200;
+
+/**
+ * The units × weeks grid. Hovering a cell (or moving to it with the arrow keys) shows the unit's details;
+ * clicking it (or pressing Enter) opens the unit in the Systems list.
+ */
+export function HeatMapGrid({ rows, weeks, markedColumn, onSelectUnit }: HeatMapGridProps) {
   const [cursor, setCursor] = useState<Cell | null>(null);
   const [hover, setHover] = useState<Cell | null>(null);
   const [open, setOpen] = useState<Cell | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
   const titleId = useId();
+
+  const schedule = (next: Cell | null, delay: number) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen((o) => (o?.row === next?.row && o?.col === next?.col ? o : next)), delay);
+  };
+  const keepOpen = () => window.clearTimeout(timer.current);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const columns = weeks.length;
   const step = (W - LABEL_W) / columns;
@@ -69,10 +86,6 @@ export function HeatMapGrid({ rows, weeks, markedColumn }: HeatMapGridProps) {
     return () => document.removeEventListener('pointerdown', onPointer);
   }, [open]);
 
-  useEffect(() => {
-    if (open) popoverRef.current?.focus();
-  }, [open]);
-
   // The timeline can shrink under an open popover or the cursor.
   useEffect(() => {
     setOpen((o) => (o && o.col < columns ? o : null));
@@ -90,8 +103,16 @@ export function HeatMapGrid({ rows, weeks, markedColumn }: HeatMapGridProps) {
   };
 
   const close = () => {
+    keepOpen();
     setOpen(null);
     gridRef.current?.focus();
+  };
+
+  const select = (cell: Cell) => {
+    keepOpen();
+    setCursor(cell);
+    setOpen(cell);
+    onSelectUnit(cell.row);
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -106,12 +127,14 @@ export function HeatMapGrid({ rows, weeks, markedColumn }: HeatMapGridProps) {
     };
     if (moves[event.key]) {
       event.preventDefault();
+      keepOpen();
       setCursor(moves[event.key]);
+      setOpen(moves[event.key]);
     } else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      setCursor(current);
-      setOpen(current);
+      select(current);
     } else if (event.key === 'Escape' && open) {
+      keepOpen();
       setOpen(null);
     }
   };
@@ -151,7 +174,7 @@ export function HeatMapGrid({ rows, weeks, markedColumn }: HeatMapGridProps) {
         className="heatmap__grid"
         tabIndex={0}
         role="group"
-        aria-label="Heat map of units by week. Use the arrow keys to move between cells and Enter to open a cell's details."
+        aria-label="Heat map of units by week. Use the arrow keys to move between cells and read their details, and Enter to open the unit in the Systems list."
         aria-describedby={`${titleId}-live`}
         onKeyDown={onKeyDown}
         onFocus={(e) => e.target === e.currentTarget && !cursor && setCursor({ row: 0, col: 0 })}
@@ -164,13 +187,15 @@ export function HeatMapGrid({ rows, weeks, markedColumn }: HeatMapGridProps) {
           onPointerMove={(e) => {
             const cell = cellAt(e);
             setHover((h) => (h?.row === cell?.row && h?.col === cell?.col ? h : cell));
+            if (e.pointerType === 'mouse') schedule(cell, cell ? OPEN_DELAY : CLOSE_DELAY);
           }}
-          onPointerLeave={() => setHover(null)}
+          onPointerLeave={() => {
+            setHover(null);
+            schedule(null, CLOSE_DELAY);
+          }}
           onClick={(e) => {
             const cell = cellAt(e);
-            if (!cell) return;
-            setCursor(cell);
-            setOpen(cell);
+            if (cell) select(cell);
           }}
         >
           <g className="heatmap__dates">
@@ -210,6 +235,8 @@ export function HeatMapGrid({ rows, weeks, markedColumn }: HeatMapGridProps) {
           aria-labelledby={titleId}
           tabIndex={-1}
           style={popoverStyle}
+          onPointerEnter={keepOpen}
+          onPointerLeave={() => schedule(null, CLOSE_DELAY)}
           onKeyDown={(e) => {
             if (e.key === 'Escape') {
               e.stopPropagation();

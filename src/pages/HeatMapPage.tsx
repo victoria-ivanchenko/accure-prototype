@@ -77,7 +77,15 @@ export function HeatMapPage() {
             Heat Map
           </h1>
 
-          <HeatMapGrid rows={rows} weeks={weeks} markedColumn={weeks.indexOf(week)} />
+          <HeatMapGrid
+            rows={rows}
+            weeks={weeks}
+            markedColumn={weeks.indexOf(week)}
+            onSelectUnit={(row) => {
+              setCollapsed(false);
+              setExpanded(units[row].code);
+            }}
+          />
         </main>
 
         <SystemsPanel
