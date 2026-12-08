@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { powerIcon } from './power/icons';
 import { alertsAsset } from './alerts/icons';
 import { setNavOpen, useNavOpen } from './shell/navState';
+import { NavPill } from './nav/NavPill';
 import './ListTopBar.css';
 
 const toolbar = [
@@ -32,11 +33,11 @@ export function ListTopBar({ title, pill, actions }: { title: string; pill?: Rea
 
       <div className="list-bar__main">
         {pill ?? (
-          <button type="button" className="list-pill">
+          <NavPill className="list-pill">
             <img src={powerIcon('map-pin')} alt="" width={24} height={24} />
             <span>Portfolio</span>
             <img src={alertsAsset('chevron-down.svg')} alt="" width={20} height={20} />
-          </button>
+          </NavPill>
         )}
 
         {actions ?? (

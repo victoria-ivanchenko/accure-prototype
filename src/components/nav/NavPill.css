@@ -1,0 +1,23 @@
+.nav-pill {
+  position: relative;
+  display: flex;
+}
+
+/* The chevron, always the pill's last image, points up while the tree is open. */
+.nav-pill.is-open > button > img:last-child {
+  transform: rotate(180deg);
+}
+
+.nav-pill > button:hover {
+  background: var(--sky-200);
+}
+
+/* Navigation popover, just below the top bar, as on the Data Explorer. */
+.nav-pill__popover {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  z-index: 30;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}

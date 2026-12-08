@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flatten, site, type FlatNode } from '../data/sitemap';
 import { scoreColor, severity } from '../data/status';
 import { ListTopBar } from '../components/ListTopBar';
+import { NavPill } from '../components/nav/NavPill';
 import { powerIcon } from '../components/power/icons';
 import { alertsAsset } from '../components/alerts/icons';
 import { sitemapAsset } from '../components/sitemap/icons';
@@ -148,11 +149,11 @@ export function SiteMapPage() {
       <ListTopBar
         title="Site Map"
         pill={
-          <button type="button" className="list-pill">
+          <NavPill className="list-pill">
             <img src={powerIcon('map-pin')} alt="" width={24} height={24} />
             <span>Site A</span>
             <img src={alertsAsset('chevron-down.svg')} alt="" width={20} height={20} />
-          </button>
+          </NavPill>
         }
         actions={<span />}
       />

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   electricianRows,
-  initialSelection,
   sites,
   unitsInUse,
   type ParameterRow,
@@ -10,6 +9,7 @@ import {
 import { formatTick, POINTS, seriesFor, timeOf } from "../data/explorer";
 import { powerIcon } from "../components/power/icons";
 import { NavigationPanel } from "../components/power/NavigationPanel";
+import { setSelection, useSelection } from "../components/shell/selectionState";
 import { ParametersPanel } from "../components/power/ParametersPanel";
 import { DateButton } from "../components/DateButton";
 import { ExplorerChart } from "../components/explorer/ExplorerChart";
@@ -74,9 +74,9 @@ function download(name: string, blob: Blob) {
 export function PowerPage() {
   const compact = useCompact();
   const menuOpen = useMenuOpen();
-  const [selected, setSelected] = useState<Set<string>>(
-    () => new Set(initialSelection),
-  );
+  // Shared with the selector on the other pages.
+  const selected = useSelection();
+  const setSelected = setSelection;
   const [navOpen, setNavOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [paramsOpen, setParamsOpen] = useState(true);

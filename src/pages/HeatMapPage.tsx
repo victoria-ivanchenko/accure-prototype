@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { formatDate } from '../data/analytics';
 import { LAST_DATE, START_DATE, WEEKS, formatPercent, parameters, socOffset, statuses, timelines, units, weekOf, type Parameter, type Status, type Unit } from '../data/heatmap';
 import { ListTopBar } from '../components/ListTopBar';
+import { NavPill } from '../components/nav/NavPill';
 import { DateButton } from '../components/DateButton';
 import { powerIcon } from '../components/power/icons';
 import { alertsAsset } from '../components/alerts/icons';
@@ -42,11 +43,11 @@ export function HeatMapPage() {
       <ListTopBar
         title="Heat Map"
         pill={
-          <button type="button" className="list-pill">
+          <NavPill className="list-pill">
             <img src={powerIcon('map-pin')} alt="" width={24} height={24} />
             <span>Portfolio A</span>
             <img src={alertsAsset('chevron-down.svg')} alt="" width={20} height={20} />
-          </button>
+          </NavPill>
         }
         actions={<DateButton value={date} onChange={setDate} min={START_DATE.toISOString().slice(0, 10)} max={LAST_DATE.toISOString().slice(0, 10)} />}
       />
