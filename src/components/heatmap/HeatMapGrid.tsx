@@ -21,8 +21,6 @@ type HeatMapGridProps = {
   rows: Status[][];
   /** Week index of each column. */
   weeks: number[];
-  /** Column of the top bar date, outlined; -1 when outside the timeline. */
-  markedColumn: number;
   /** A cell was clicked (or Enter pressed): open that unit in the Systems list. */
   onSelectUnit: (row: number) => void;
 };
@@ -35,7 +33,7 @@ const CLOSE_DELAY = 200;
  * The units × weeks grid. Hovering a cell (or moving to it with the arrow keys) shows the unit's details;
  * clicking it (or pressing Enter) opens the unit in the Systems list.
  */
-export function HeatMapGrid({ rows, weeks, markedColumn, onSelectUnit }: HeatMapGridProps) {
+export function HeatMapGrid({ rows, weeks, onSelectUnit }: HeatMapGridProps) {
   const [cursor, setCursor] = useState<Cell | null>(null);
   const [hover, setHover] = useState<Cell | null>(null);
   const [open, setOpen] = useState<Cell | null>(null);
@@ -215,9 +213,6 @@ export function HeatMapGrid({ rows, weeks, markedColumn, onSelectUnit }: HeatMap
             ))}
           </g>
           {cells}
-          {markedColumn >= 0 && (
-            <rect className="heatmap__marked" x={colX(markedColumn) - 1.5} y={HEADER - 2} width={cellW + 3} height={rows.length * ROW + 1} rx={3} />
-          )}
           {hover && outline(hover, 'heatmap__hover')}
           {cursor && outline(cursor, 'heatmap__cursor')}
         </svg>

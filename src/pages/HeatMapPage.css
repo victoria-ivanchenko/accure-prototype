@@ -121,13 +121,6 @@
   fill: var(--muted-foreground);
 }
 
-.heatmap__marked {
-  fill: none;
-  stroke: var(--primary);
-  stroke-width: 1.5;
-  pointer-events: none;
-}
-
 .heatmap__hover,
 .heatmap__cursor {
   fill: none;
