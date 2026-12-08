@@ -46,6 +46,9 @@ body {
   --accent-muted: #f0f9ff;
   --accent-foreground: #005088;
   --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  --slate-200: #e2e8f0;
+  --slate-400: #94a3b8;
   --slate-500: #64748b;
   --gray-600: #4b5563;
   --amber-300: #fcd34d;
@@ -76,6 +79,7 @@ button {
   --green-100: #dcfce7;
   --green-800: #166534;
   --red-50: #fef2f2;
+  --red-100: #fee2e2;
   --red-200: #fecaca;
 }
 
@@ -122,6 +126,7 @@ button {
   --heat-critical: #fca5a5;
   --amber-200: #fde68a;
   --yellow-500: #eab308;
+  --yellow-100: #fef9c3;
   --yellow-700: #a16207;
   --green-700: #15803d;
   --red-500: #ef4444;

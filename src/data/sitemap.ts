@@ -173,13 +173,13 @@ export const site: SiteNode = {
     ]),
     station('st-2', 2, 'Normal', 25, 89, [
       inverter('st-2-inv-1', 1, 'Normal', '25 MW', { children: [enclosure('st-2-inv-1-be', 'Normal', 84, 4.0, 0.3, racksFor('st-2-inv-1', [85, 83, 84]))] }),
-      inverter('st-2-inv-2', 2, 'Warning', '245.8 kW', { children: [enclosure('st-2-inv-2-be', 'Warning', 64, 3.0, 1.2, racksFor('st-2-inv-2', [66, 61, 65]))] }),
+      inverter('st-2-inv-2', 2, 'Warning', '245.8 kW', { health: 'Fair', children: [enclosure('st-2-inv-2-be', 'Warning', 64, 3.0, 1.2, racksFor('st-2-inv-2', [66, 61, 65]))] }),
       inverter('st-2-inv-3', 3, 'Normal', '25 MW', {
         badge: 'Derating',
         children: [
           enclosure('st-2-inv-3-be', 'Warning', 81, 3.9, 0.8, [
             rack('st-2-inv-3-rack-1', 1, 82, 31),
-            rack('st-2-inv-3-rack-2', 2, 80, 30),
+            rack('st-2-inv-3-rack-2', 2, 80, 30, 'Warning'),
             rack('st-2-inv-3-rack-12', 12, 79, 33),
           ]),
         ],

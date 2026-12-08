@@ -334,13 +334,18 @@
 }
 
 .node-card__chip--warn {
-  background: var(--amber-50);
+  background: var(--yellow-100);
   color: var(--yellow-700);
 }
 
 .node-card__chip--bad {
   background: var(--red-50);
   color: var(--red-700);
+}
+
+/* On a red card the pale tag would vanish into the background. */
+.node-card--critical .node-card__chip--bad {
+  background: var(--red-100);
 }
 
 .sitemap__button:focus-visible,
