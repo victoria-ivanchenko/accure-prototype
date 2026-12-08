@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import { initialNotifications, plants } from '../data/portfolio';
-import { Sidebar } from '../components/dashboard/Sidebar';
 import { TopBar } from '../components/dashboard/TopBar';
 import { Hero } from '../components/dashboard/Hero';
 import { PlantCard } from '../components/dashboard/PlantCard';
@@ -9,12 +8,13 @@ import { NotificationCenter } from '../components/dashboard/NotificationCenter';
 import { DeviceMetadataModal } from '../components/dashboard/DeviceMetadataModal';
 import { ExportReportModal } from '../components/dashboard/ExportReportModal';
 import { asset } from '../components/dashboard/icons';
+import { setNavOpen, useNavOpen } from '../components/shell/navState';
 import './DashboardPage.css';
 
 type Dialog = 'none' | 'export' | 'device';
 
 export function DashboardPage() {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const sidebarOpen = useNavOpen();
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [banner, setBanner] = useState<string | null>('Update the firmware to ...');
   const [notifications, setNotifications] = useState(initialNotifications);
@@ -34,12 +34,10 @@ export function DashboardPage() {
 
   return (
     <div className="dashboard">
-      {sidebarOpen && <Sidebar onClose={() => setSidebarOpen(false)} />}
-
       <div className="dashboard__main">
         <TopBar
           sidebarOpen={sidebarOpen}
-          onOpenSidebar={() => setSidebarOpen(true)}
+          onOpenSidebar={() => setNavOpen(true)}
           onExport={() => setDialog('export')}
           notificationsOpen={centerOpen}
           onToggleNotifications={() => setCenterOpen((v) => !v)}

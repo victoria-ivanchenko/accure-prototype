@@ -1,7 +1,7 @@
 import { asset } from './icons';
 import './Sidebar.css';
 
-type NavItem = { label: string; icon: string; href?: string; active?: boolean; badge?: boolean };
+type NavItem = { label: string; icon: string; href: string; badge?: boolean };
 type NavGroup = { title: string; toggle?: string; tracked?: boolean; gap: 'tight' | 'loose'; items: NavItem[] };
 
 const groups: NavGroup[] = [
@@ -10,7 +10,7 @@ const groups: NavGroup[] = [
     tracked: true,
     gap: 'loose',
     items: [
-      { label: 'Portfolio Overview', icon: 'layout-dashboard.svg', active: true },
+      { label: 'Portfolio Overview', icon: 'layout-dashboard.svg', href: '#/dashboard' },
     ],
   },
   {
@@ -46,7 +46,8 @@ const groups: NavGroup[] = [
   },
 ];
 
-export function Sidebar({ onClose }: { onClose: () => void }) {
+/** `route` is the current screen (e.g. "alerts"); its item is highlighted. */
+export function Sidebar({ route, onClose }: { route: string; onClose: () => void }) {
   return (
     <aside className="sidebar">
       <div className="sidebar__brand">
@@ -66,7 +67,7 @@ export function Sidebar({ onClose }: { onClose: () => void }) {
             <ul className="sidebar__items">
               {group.items.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href ?? '#/dashboard'} className={`sidebar__item${item.active ? ' is-active' : ''}`} aria-current={item.active ? 'page' : undefined}>
+                  <a href={item.href} className={`sidebar__item${item.href === `#/${route}` ? ' is-active' : ''}`} aria-current={item.href === `#/${route}` ? 'page' : undefined}>
                     <img src={asset(item.icon)} alt="" width={20} height={20} />
                     <span>{item.label}</span>
                     {item.badge && (

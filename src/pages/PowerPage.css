@@ -36,6 +36,9 @@
 }
 
 .power-bar__home {
+  border: 0;
+  background: none;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -214,4 +217,10 @@
 
 .power--compact .power__popover {
   top: 10px;
+}
+
+/* With the navigation open, the title alone, aligned with the page heading. */
+.power-bar__title {
+  font: 500 16px/24px var(--font-body);
+  color: var(--foreground);
 }

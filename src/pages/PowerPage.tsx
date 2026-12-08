@@ -3,6 +3,7 @@ import { initialSelection, sites } from '../data/power';
 import { powerIcon } from '../components/power/icons';
 import { NavigationPanel } from '../components/power/NavigationPanel';
 import { ParametersPanel } from '../components/power/ParametersPanel';
+import { setNavOpen as setMenuOpen, useNavOpen as useMenuOpen } from '../components/shell/navState';
 import './PowerPage.css';
 
 const COMPACT_QUERY = '(max-width: 1279px)';
@@ -28,6 +29,7 @@ function selectionSummary(selected: Set<string>) {
 
 export function PowerPage() {
   const compact = useCompact();
+  const menuOpen = useMenuOpen();
   const [selected, setSelected] = useState<Set<string>>(() => new Set(initialSelection));
   const [navOpen, setNavOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -70,10 +72,14 @@ export function PowerPage() {
     <div className={`power${compact ? ' power--compact' : ''}`}>
       <header className="power-bar">
         <div className="power-bar__brand">
-          <a className="power-bar__home" href="#/dashboard" aria-label="Back to Portfolio Overview">
-            <img src={powerIcon('sidebar-open')} alt="" width={24} height={24} />
-            <span>Power</span>
-          </a>
+          {menuOpen ? (
+            <span className="power-bar__title">Power</span>
+          ) : (
+            <button type="button" className="power-bar__home" onClick={() => setMenuOpen(true)} aria-label="Power. Expand navigation">
+              <img src={powerIcon('sidebar-open')} alt="" width={24} height={24} />
+              <span>Power</span>
+            </button>
+          )}
         </div>
 
         <div className="power-bar__main">

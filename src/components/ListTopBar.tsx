@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { powerIcon } from './power/icons';
 import { alertsAsset } from './alerts/icons';
+import { setNavOpen, useNavOpen } from './shell/navState';
 import './ListTopBar.css';
 
 const toolbar = [
@@ -15,13 +16,18 @@ const toolbar = [
  * on the right, the Filter / Sort / Group / Display toolbar unless `actions` replaces it.
  */
 export function ListTopBar({ title, pill, actions }: { title: string; pill?: ReactNode; actions?: ReactNode }) {
+  const navOpen = useNavOpen();
   return (
     <header className="list-bar">
       <div className="list-bar__brand">
-        <a className="list-bar__home" href="#/dashboard" aria-label={`${title}. Back to Portfolio Overview`}>
-          <img src={powerIcon('sidebar-open')} alt="" width={24} height={24} />
-          <span>{title}</span>
-        </a>
+        {navOpen ? (
+          <span className="list-bar__title">{title}</span>
+        ) : (
+          <button type="button" className="list-bar__home" onClick={() => setNavOpen(true)} aria-label={`${title}. Expand navigation`}>
+            <img src={powerIcon('sidebar-open')} alt="" width={24} height={24} />
+            <span>{title}</span>
+          </button>
+        )}
       </div>
 
       <div className="list-bar__main">

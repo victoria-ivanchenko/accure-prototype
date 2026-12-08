@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { PowerPage } from './pages/PowerPage';
@@ -9,6 +9,7 @@ import { DocumentsPage } from './pages/DocumentsPage';
 import { BatteryPage, InverterPage } from './pages/AnalyticsPage';
 import { HeatMapPage } from './pages/HeatMapPage';
 import { SiteMapPage } from './pages/SiteMapPage';
+import { AppShell } from './components/shell/AppShell';
 
 type Route = 'login' | 'dashboard' | 'power' | 'alerts' | 'tickets' | 'events' | 'documents' | 'inverter' | 'battery' | 'heatmap' | 'sitemap';
 
@@ -37,15 +38,19 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  if (route === 'dashboard') return <DashboardPage />;
-  if (route === 'power') return <PowerPage />;
-  if (route === 'alerts') return <AlertsPage />;
-  if (route === 'tickets') return <TicketsPage />;
-  if (route === 'events') return <EventLogsPage />;
-  if (route === 'documents') return <DocumentsPage />;
-  if (route === 'inverter') return <InverterPage />;
-  if (route === 'battery') return <BatteryPage />;
-  if (route === 'heatmap') return <HeatMapPage />;
-  if (route === 'sitemap') return <SiteMapPage />;
-  return <LoginPage />;
+  if (route === 'login') return <LoginPage />;
+  return <AppShell route={route}>{pages[route]()}</AppShell>;
 }
+
+const pages: Record<Exclude<Route, 'login'>, () => ReactNode> = {
+  dashboard: () => <DashboardPage />,
+  power: () => <PowerPage />,
+  alerts: () => <AlertsPage />,
+  tickets: () => <TicketsPage />,
+  events: () => <EventLogsPage />,
+  documents: () => <DocumentsPage />,
+  inverter: () => <InverterPage />,
+  battery: () => <BatteryPage />,
+  heatmap: () => <HeatMapPage />,
+  sitemap: () => <SiteMapPage />,
+};
